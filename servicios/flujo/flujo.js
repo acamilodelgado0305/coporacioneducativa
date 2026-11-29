@@ -13,9 +13,12 @@
  *   - `sinEtiquetas`: en el formulario de datos, el nombre de cada campo va dentro de la
  *     casilla (placeholder) y no encima; las etiquetas quedan solo para lectores de pantalla.
  *   - `tituloDatos`: título del formulario de datos, en lugar del aviso "¡Aprobaste con X/Y!".
- *   - `botonIrAPagar` (con `nequiUrl`): debajo del resumen van el valor, el botón "Ir a pagar" y
- *     "Pago seguro con Wompi", en lugar de la tarjeta de Nequi en la barra fija; la opción de
- *     WhatsApp queda al final, después del panel de preguntas.
+ *   - `botonIrAPagar` (con `nequiUrl`): debajo del resumen van el valor, el botón "Ir a pagar",
+ *     la nota de entrega (llega al correo en minutos, con los datos tal cual) y "Pago seguro con
+ *     Wompi" con los medios aceptados, en lugar de la tarjeta de Nequi en la barra fija. En ese
+ *     paso "Ayuda" y la opción de WhatsApp van discretas (la de WhatsApp al final, como respaldo).
+ *   - `claves` (con `botonIrAPagar`): lista de { t, d } que se ve sin desplegar nada antes de
+ *     pagar (validez, verificación, entrega); el resto de dudas va en `faq`.
  *   - `botonVerde`: los botones principales (Continuar, Intentar de nuevo) van en verde, como "Ir a pagar".
  *   - `faq` (con `nequiUrl`): lista de { q, a } que reemplaza el panel "Cómo sigue" de la
  *     pantalla de pago. `a` admite HTML (enlaces).
@@ -49,15 +52,19 @@
     const WOMPI_LOGO = 'https://public-assets.wompi.com/brand_wompi/logos/logo-primary.svg';
     // Botón azul "Pagar" (Nequi, PSE o tarjeta en Wompi) en lugar de la tarjeta de Nequi
     const EN_LINEA = !!(C.nequiUrl && C.pagoEnLinea);
+    // Medios que acepta el comercio en Wompi: Nequi, PSE, Transferencia Bancolombia y tarjetas
+    const LOGOS_PAGO = `
+                    <span class="pay-logos" role="img" aria-label="Nequi, PSE, Bancolombia, Visa y Mastercard">
+                        <span class="nequi"><img src="${NEQUI_LOGO}" alt="" width="18" height="18" referrerpolicy="no-referrer" onerror="this.remove()">Nequi</span>
+                        <span class="pse">PSE</span>
+                        <span class="bancolombia">Bancolombia</span>
+                        <span class="visa">VISA</span>
+                        <span><svg viewBox="0 0 30 18" width="24" height="15" aria-hidden="true"><circle cx="10" cy="9" r="8" fill="#EB001B"/><circle cx="20" cy="9" r="8" fill="#F79E1B"/><path d="M15 2.8a8 8 0 0 1 0 12.4a8 8 0 0 1 0-12.4z" fill="#FF5F00"/></svg></span>
+                    </span>`;
     // Debajo de ese botón: los medios que acepta Wompi y el respaldo de Bancolombia
     const PAGO_SEGURO = `
                 <div class="pay-trust">
-                    <span class="pay-logos" role="img" aria-label="Nequi, PSE, Visa y Mastercard">
-                        <span class="nequi"><img src="${NEQUI_LOGO}" alt="" width="18" height="18" referrerpolicy="no-referrer" onerror="this.remove()">Nequi</span>
-                        <span class="pse">PSE</span>
-                        <span class="visa">VISA</span>
-                        <span><svg viewBox="0 0 30 18" width="24" height="15" aria-hidden="true"><circle cx="10" cy="9" r="8" fill="#EB001B"/><circle cx="20" cy="9" r="8" fill="#F79E1B"/><path d="M15 2.8a8 8 0 0 1 0 12.4a8 8 0 0 1 0-12.4z" fill="#FF5F00"/></svg></span>
-                    </span>
+                    ${LOGOS_PAGO}
                     <span class="pay-secure"><i class="fas fa-shield-halved"></i> Pago seguro con Wompi, de Bancolombia</span>
                 </div>`;
 
@@ -465,12 +472,20 @@
                 </div>
                 ${C.nequiUrl ? `
                 ${C.botonIrAPagar ? `
+                ${C.claves ? `
+                <ul class="claves">${C.claves.map(k => `
+                    <li><i class="fas fa-circle-check"></i><span><b>${k.t}</b>${k.d}</span></li>`).join('')}
+                </ul>` : ''}
                 <div class="pago-bajo-precio">
                     <div class="barra-pagar">
                         <div class="barra-total"><span>1 producto</span><b>${PRECIO_TXT} <small>COP</small></b></div>
                         <button class="btn-ir-pagar" onclick="F.pagarNequi()">Ir a pagar</button>
                     </div>
-                    <p class="pago-wompi">Pago seguro con <img src="${WOMPI_LOGO}" alt="Wompi" width="59" height="14" onerror="this.replaceWith('Wompi')"></p>
+                    <p class="pago-nota"><i class="fas fa-envelope-circle-check"></i><span>Recibes ${C.entrega} en <b>${esc(S.user.email)}</b> a los pocos minutos de aprobado el pago. Tus datos saldrán tal cual los ves arriba.</span></p>
+                    <div class="pago-wompi">
+                        <p>Pago seguro con <img src="${WOMPI_LOGO}" alt="Wompi" width="59" height="14" onerror="this.replaceWith('Wompi')"></p>
+                        ${LOGOS_PAGO}
+                    </div>
                 </div>` : ''}
                 ${C.faq ? `
                 <div class="how faq">
@@ -487,8 +502,8 @@
                 </div>`}
                 ${C.valorEnLink ? '' : `
                 <p class="note"><i class="fas fa-circle-info"></i><span>Al tocar el botón copiamos el valor <b>${PRECIO_TXT}</b>: pégalo en «¿Cuánto vas a pagar?» y elige ${EN_LINEA ? 'cómo quieres pagar' : '<b>Nequi</b>'}.</span></p>`}
-                ${C.botonIrAPagar ? `<button class="btn-link reset-link" onclick="F.confirmar()">Prefiero pagar por WhatsApp</button>` : ''}
                 <button class="btn-link reset-link" onclick="F.reset()">Iniciar un nuevo proceso</button>
+                ${C.botonIrAPagar ? `<p class="alt-pago">¿No puedes pagar en línea? <button onclick="F.confirmar()">Paga por WhatsApp</button></p>` : ''}
             </section>
             ${C.botonIrAPagar ? '' : `<div class="actions">${botonesPago()}</div>`}` : `
                 <div class="how">
@@ -552,6 +567,8 @@
             $('progress-fill').style.width = Math.max(pct, 4) + '%';
         }
 
+        // En el paso de pago "Ayuda" va discreta (flujo.css: .en-pago .support)
+        document.body.classList.toggle('en-pago', S.screen === 'pedido' && !!(C.botonIrAPagar && C.nequiUrl));
         $('main').innerHTML = VIEWS[S.screen]();
         if (S.screen === 'datos') setupDocInput();
         window.scrollTo(0, 0);
