@@ -14,11 +14,12 @@
  *     casilla (placeholder) y no encima; las etiquetas quedan solo para lectores de pantalla.
  *   - `tituloDatos`: título del formulario de datos, en lugar del aviso "¡Aprobaste con X/Y!".
  *   - `botonIrAPagar` (con `nequiUrl`): debajo del resumen van el valor, el botón "Ir a pagar",
- *     "Pago seguro con Wompi" (sin logos de medios de pago) y la nota de entrega (llega al correo
- *     en minutos, con los datos tal cual), en lugar de la tarjeta de Nequi en la barra fija. En ese
- *     paso "Ayuda" y la opción de WhatsApp van discretas (la de WhatsApp al final, como respaldo).
+ *     "Pago seguro con Wompi" (sin logos de medios de pago), "Prefiero pagar por WhatsApp" y la
+ *     nota de entrega (llega al correo en minutos, con los datos tal cual), en lugar de la tarjeta
+ *     de Nequi en la barra fija. En ese paso "Ayuda" va discreta.
  *   - `claves` (con `botonIrAPagar`): lista de { t, d } que se ve sin desplegar nada, debajo
  *     del pago (validez, verificación, entrega); el resto de dudas va en `faq`.
+ *   - `validez`: vigencia del certificado (p. ej. '1 año'); sale como fila del resumen del pedido.
  *   - `botonVerde`: los botones principales (Continuar, Intentar de nuevo) van en verde, como "Ir a pagar".
  *   - `faq` (con `nequiUrl`): lista de { q, a } que reemplaza el panel "Cómo sigue" de la
  *     pantalla de pago. `a` admite HTML (enlaces).
@@ -462,6 +463,7 @@
                 <p class="sub">Revisa que tus datos estén bien: así saldrán en ${C.entrega}.</p>
                 <div class="summary">
                     <div class="row"><span>Producto</span><span class="row-val"><b>${C.producto}</b></span></div>
+                    ${C.validez ? `<div class="row"><span>Validez</span><span class="row-val"><b>${C.validez}</b></span></div>` : ''}
                     <div class="row"><span>A nombre de</span><span class="row-val"><b>${esc(S.user.name)}</b></span></div>
                     <div class="row"><span>Documento</span><span class="row-val"><b>${esc(S.user.type + ' ' + S.user.num)}</b></span></div>
                     <div class="row">
@@ -478,6 +480,7 @@
                         <button class="btn-ir-pagar" onclick="F.pagarNequi()">Ir a pagar</button>
                     </div>
                     <p class="pago-wompi">Pago seguro con <img src="${WOMPI_LOGO}" alt="Wompi" width="59" height="14" onerror="this.replaceWith('Wompi')"></p>
+                    <button class="btn-link pago-wa" onclick="F.confirmar()"><i class="fab fa-whatsapp"></i> Prefiero pagar por WhatsApp</button>
                     <p class="pago-nota"><i class="fas fa-envelope-circle-check"></i><span>Recibes ${C.entrega} en <b>${esc(S.user.email)}</b> a los pocos minutos de aprobado el pago. Tus datos saldrán tal cual los ves arriba.</span></p>
                 </div>
                 ${C.claves ? `
@@ -500,7 +503,6 @@
                 ${C.valorEnLink ? '' : `
                 <p class="note"><i class="fas fa-circle-info"></i><span>Al tocar el botón copiamos el valor <b>${PRECIO_TXT}</b>: pégalo en «¿Cuánto vas a pagar?» y elige ${EN_LINEA ? 'cómo quieres pagar' : '<b>Nequi</b>'}.</span></p>`}
                 <button class="btn-link reset-link" onclick="F.reset()">Iniciar un nuevo proceso</button>
-                ${C.botonIrAPagar ? `<p class="alt-pago">¿No puedes pagar en línea? <button onclick="F.confirmar()">Paga por WhatsApp</button></p>` : ''}
             </section>
             ${C.botonIrAPagar ? '' : `<div class="actions">${botonesPago()}</div>`}` : `
                 <div class="how">

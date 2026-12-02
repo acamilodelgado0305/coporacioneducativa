@@ -434,9 +434,9 @@ select.input {
 .claves li { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; line-height: 1.4; color: var(--muted); }
 .claves i { flex-shrink: 0; margin-top: 2px; font-size: 16px; color: var(--ok); }
 .claves b { display: block; font-size: 14px; font-weight: 800; color: var(--ink); }
-/* Pagar por WhatsApp: solo como respaldo, al final y sin protagonismo */
-.alt-pago { margin-top: 2px; text-align: center; font-size: 12.5px; color: #94a3b8; }
-.alt-pago button { min-height: 40px; padding: 4px 2px; font-size: inherit; font-weight: 600; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+/* "Prefiero pagar por WhatsApp", junto al pago en línea */
+.pago-wa { justify-self: center; margin-bottom: 6px; }
+.pago-wa i { margin-right: 4px; font-size: 18px; color: var(--wa); vertical-align: -1px; }
 /* "Ayuda" del encabezado, discreta en el paso de pago */
 .en-pago .support { border-color: transparent; padding: 7px 4px; font-weight: 600; color: #94a3b8; }
 .en-pago .support i { font-size: 13px; color: #94a3b8; }
