@@ -154,10 +154,9 @@ main { flex: 1; display: flex; flex-direction: column; }
 .pago-nota { display: flex; align-items: flex-start; gap: 9px; padding: 0 2px 4px; font-size: 13px; line-height: 1.45; color: var(--text); }
 .pago-nota i { flex-shrink: 0; margin-top: 2px; font-size: 15px; color: var(--ok); }
 .pago-nota b { color: var(--ink); overflow-wrap: anywhere; }
-/* "Pago seguro con Wompi" y debajo los medios aceptados */
-.pago-wompi { display: grid; justify-items: center; gap: 7px; padding: 10px 0 2px; border-top: 1px solid #f1f5f9; }
-.pago-wompi p { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
-.pago-wompi p img { display: block; height: 14px; width: auto; }
+/* "Pago seguro con Wompi", justo debajo del botón "Ir a pagar" */
+.pago-wompi { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 2px 8px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.pago-wompi img { display: block; height: 14px; width: auto; }
 .btn-nequi-txt { flex: 1; min-width: 0; }
 .btn-nequi-txt b { display: block; font-size: 15px; font-weight: 800; line-height: 1.25; color: var(--ink); }
 .btn-nequi-txt span { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 700; color: var(--nequi); }
@@ -430,7 +429,7 @@ select.input {
 .note b { color: var(--ink); }
 .reset-link { display: block; margin: 14px auto 0; }
 .pago-bajo-precio { display: grid; gap: 6px; margin-top: 14px; }
-/* Respuestas clave a la vista antes de pagar (C.claves) */
+/* Respuestas clave a la vista debajo del pago (C.claves) */
 .claves { list-style: none; display: grid; gap: 11px; margin-top: 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: #fbfcfe; }
 .claves li { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; line-height: 1.4; color: var(--muted); }
 .claves i { flex-shrink: 0; margin-top: 2px; font-size: 16px; color: var(--ok); }

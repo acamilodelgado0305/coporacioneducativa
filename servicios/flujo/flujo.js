@@ -14,11 +14,11 @@
  *     casilla (placeholder) y no encima; las etiquetas quedan solo para lectores de pantalla.
  *   - `tituloDatos`: título del formulario de datos, en lugar del aviso "¡Aprobaste con X/Y!".
  *   - `botonIrAPagar` (con `nequiUrl`): debajo del resumen van el valor, el botón "Ir a pagar",
- *     la nota de entrega (llega al correo en minutos, con los datos tal cual) y "Pago seguro con
- *     Wompi" con los medios aceptados, en lugar de la tarjeta de Nequi en la barra fija. En ese
+ *     "Pago seguro con Wompi" (sin logos de medios de pago) y la nota de entrega (llega al correo
+ *     en minutos, con los datos tal cual), en lugar de la tarjeta de Nequi en la barra fija. En ese
  *     paso "Ayuda" y la opción de WhatsApp van discretas (la de WhatsApp al final, como respaldo).
- *   - `claves` (con `botonIrAPagar`): lista de { t, d } que se ve sin desplegar nada antes de
- *     pagar (validez, verificación, entrega); el resto de dudas va en `faq`.
+ *   - `claves` (con `botonIrAPagar`): lista de { t, d } que se ve sin desplegar nada, debajo
+ *     del pago (validez, verificación, entrega); el resto de dudas va en `faq`.
  *   - `botonVerde`: los botones principales (Continuar, Intentar de nuevo) van en verde, como "Ir a pagar".
  *   - `faq` (con `nequiUrl`): lista de { q, a } que reemplaza el panel "Cómo sigue" de la
  *     pantalla de pago. `a` admite HTML (enlaces).
@@ -472,21 +472,18 @@
                 </div>
                 ${C.nequiUrl ? `
                 ${C.botonIrAPagar ? `
-                ${C.claves ? `
-                <ul class="claves">${C.claves.map(k => `
-                    <li><i class="fas fa-circle-check"></i><span><b>${k.t}</b>${k.d}</span></li>`).join('')}
-                </ul>` : ''}
                 <div class="pago-bajo-precio">
                     <div class="barra-pagar">
                         <div class="barra-total"><span>1 producto</span><b>${PRECIO_TXT} <small>COP</small></b></div>
                         <button class="btn-ir-pagar" onclick="F.pagarNequi()">Ir a pagar</button>
                     </div>
+                    <p class="pago-wompi">Pago seguro con <img src="${WOMPI_LOGO}" alt="Wompi" width="59" height="14" onerror="this.replaceWith('Wompi')"></p>
                     <p class="pago-nota"><i class="fas fa-envelope-circle-check"></i><span>Recibes ${C.entrega} en <b>${esc(S.user.email)}</b> a los pocos minutos de aprobado el pago. Tus datos saldrán tal cual los ves arriba.</span></p>
-                    <div class="pago-wompi">
-                        <p>Pago seguro con <img src="${WOMPI_LOGO}" alt="Wompi" width="59" height="14" onerror="this.replaceWith('Wompi')"></p>
-                        ${LOGOS_PAGO}
-                    </div>
-                </div>` : ''}
+                </div>
+                ${C.claves ? `
+                <ul class="claves">${C.claves.map(k => `
+                    <li><i class="fas fa-circle-check"></i><span><b>${k.t}</b>${k.d}</span></li>`).join('')}
+                </ul>` : ''}` : ''}
                 ${C.faq ? `
                 <div class="how faq">
                     <p class="how-title">Preguntas frecuentes</p>
