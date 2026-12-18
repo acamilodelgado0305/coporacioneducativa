@@ -220,6 +220,14 @@
                     <p class="text-center text-xs text-slate-400 mt-2">¿Tienes dudas? Estamos disponibles para ayudarte</p>
                 </div>
 
+                <!-- Otros diplomados (venta cruzada): los llena el script de abajo -->
+                <div id="recos" class="hidden fade-up fade-up-4">
+                    <div class="divider mb-6"></div>
+                    <p class="text-base font-bold text-slate-900">Otros diplomados que te pueden interesar</p>
+                    <p class="text-xs text-slate-500 mt-1">Examen gratis, pagas solo si apruebas.</p>
+                    <div id="recos-list" class="mt-4 space-y-3"></div>
+                </div>
+
             </div>
         </main>
 
@@ -230,6 +238,7 @@
 
     </div>
 
+    <script src="flujo/catalogo.js?v=1"></script>
     <script>
         (function () {
             // Lee datos guardados en localStorage por el flujo de pago
@@ -254,6 +263,32 @@
             if (waBtn) {
                 var msg = 'Hola, acabo de realizar mi pago de ' + courseName + ' y quiero confirmar mi certificado.';
                 waBtn.href = 'https://wa.me/573107941580?text=' + encodeURIComponent(msg);
+            }
+
+            // Otros diplomados: sin el que acaba de comprar (se reconoce por el nombre)
+            if (window.certitecRecomendados) {
+                var nombre = String(courseName).toLowerCase();
+                var actual = (window.CERTITEC_CATALOGO || []).filter(function (c) {
+                    return c.claves.some(function (k) { return nombre.indexOf(k) >= 0; });
+                })[0];
+                var lista = window.certitecRecomendados(actual ? actual.slug : null, 3);
+                var box = document.getElementById('recos-list');
+                if (box && lista.length) {
+                    lista.forEach(function (c) {
+                        var a = document.createElement('a');
+                        a.href = c.url + '?origen=' + encodeURIComponent(actual ? actual.slug : 'gracias');
+                        a.className = 'flex items-center gap-3 p-2.5 pr-3 rounded-xl border border-slate-200 bg-white hover:border-green-300 hover:shadow-md transition no-underline';
+                        a.innerHTML =
+                            '<img src="' + c.img + '" alt="" width="56" height="56" loading="lazy" class="w-14 h-14 rounded-lg object-cover flex-shrink-0 bg-slate-200">' +
+                            '<span class="flex-1 min-w-0"><b class="block text-sm font-bold text-slate-900 leading-tight"></b>' +
+                            '<span class="block text-xs text-slate-500 mt-0.5"></span></span>' +
+                            '<span class="text-xs font-bold text-green-700 flex-shrink-0">Ver <i class="fas fa-chevron-right text-[10px]"></i></span>';
+                        a.querySelector('b').textContent = c.nombre;
+                        a.querySelector('b + span').textContent = c.gancho;
+                        box.appendChild(a);
+                    });
+                    document.getElementById('recos').classList.remove('hidden');
+                }
             }
         })();
     </script>

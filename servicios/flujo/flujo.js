@@ -24,6 +24,11 @@
  *   - `faq` (con `nequiUrl`): lista de { q, a } que reemplaza el panel "Cómo sigue" de la
  *     pantalla de pago. `a` admite HTML (enlaces).
  *
+ * Venta cruzada: en la pantalla final ("listo") se muestran otros cursos del catálogo
+ * (flujo/catalogo.js, cargado antes de este archivo). El enlace lleva `?origen=<slug>`:
+ * el curso de destino llena el formulario con los datos del cliente y envía `origen`
+ * en sus avisos a n8n y en las notas del CRM.
+ *
  * Integraciones (las mismas de las páginas anteriores):
  *   - n8n (Telegram): trackEvent()
  *   - CRM: createCrmLead() al completar los datos (y de nuevo al confirmar el pedido, si falló)
@@ -95,7 +100,8 @@
             leadProposed: false,
             leadEventId: null,
             pedido: false,     // true al confirmar el pedido o empezar a pagar
-            metodo: null       // 'Nequi' | 'WhatsApp'
+            metodo: null,      // 'Nequi' | 'WhatsApp'
+            origen: null       // slug del curso que lo recomendó (venta cruzada)
         };
     }
 
@@ -115,7 +121,29 @@
         if (s.screen === 'comprobante' && C.nequiUrl && s.metodo === 'Nequi') s.screen = 'listo';
         if (s.screen === 'pago' || s.screen === 'transferencia' || s.screen === 'comprobante') s.screen = 'pedido';
         if (!(s.screen in PASO)) s.screen = 'inicio';
+        llegaRecomendado(s, !saved);
         return s;
+    }
+
+    // Llega desde "Otros diplomados" de otro curso (?origen=slug): ya conocemos sus
+    // datos, así que el formulario aparece lleno. Solo si este curso no tenía avance.
+    function llegaRecomendado(s, nuevo) {
+        const origen = new URLSearchParams(window.location.search).get('origen');
+        if (!origen || origen === C.slug) return;
+        if (!s.origen) s.origen = origen.slice(0, 40);
+        if (!nuevo || !window.CERTITEC_CLIENTE_KEY) return;
+        let cli = null;
+        try { cli = JSON.parse(localStorage.getItem(window.CERTITEC_CLIENTE_KEY)); } catch (e) {}
+        if (!cli || typeof cli !== 'object') return;
+        ['type', 'num', 'name', 'phone', 'email'].forEach(k => {
+            if (typeof cli[k] === 'string' && cli[k]) s.user[k] = cli[k];
+        });
+        if (!(s.user.type in DOCS)) s.user.type = 'CC';
+    }
+
+    function nombreCurso(slug) {
+        const c = (window.CERTITEC_CATALOGO || []).find(x => x.slug === slug);
+        return c ? c.nombre : slug;
     }
 
     // Visitantes que iban a mitad del proceso en la versión anterior de la página:
@@ -209,7 +237,7 @@
             version: 'flujo-v2',
             fecha: new Date().toLocaleString('es-CO', { timeZone: 'America/Bogota' }),
             usuario: S.user
-        }, extra || {});
+        }, S.origen ? { origen: S.origen } : {}, extra || {});
         // text/plain evita el preflight de CORS
         fetch(N8N_WEBHOOK, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(payload), keepalive: true }).catch(() => {});
     }
@@ -260,7 +288,8 @@
                 origen: 'WEB',
                 valor_estimado: C.precio,
                 notas: C.producto + ' | Examen aprobado | Flujo v2' +
-                       (S.consent ? ' | Autorizó tratamiento de datos (Ley 1581) ' + S.consent.fecha : ''),
+                       (S.consent ? ' | Autorizó tratamiento de datos (Ley 1581) ' + S.consent.fecha : '') +
+                       (S.origen ? ' | Venta cruzada desde ' + nombreCurso(S.origen) : ''),
                 fbc: getFbc(),
                 fbp: getCookie('_fbp'),
                 event_id: getLeadEventId()
@@ -328,6 +357,25 @@
                     <i class="fas fa-arrow-right"></i>
                 </button>`}
                 <button class="btn-link" onclick="F.confirmar()">Prefiero pagar por WhatsApp</button>`;
+    }
+
+    // "Otros diplomados que te pueden interesar" (pantalla final)
+    function recomendados() {
+        if (!window.certitecRecomendados) return '';
+        const lista = window.certitecRecomendados(C.slug, 3);
+        if (!lista.length) return '';
+        return `
+                <div class="recos">
+                    <p class="recos-title">Otros diplomados que te pueden interesar</p>
+                    <p class="recos-sub">Examen gratis, pagas solo si apruebas. Tus datos ya quedan listos.</p>
+                    <div class="reco-list">${lista.map(c => `
+                        <a class="reco" href="${c.url}?origen=${encodeURIComponent(C.slug)}">
+                            <img src="${c.img}" alt="" width="64" height="64" loading="lazy">
+                            <span class="reco-txt"><b>${c.nombre}</b><span>${c.gancho}</span></span>
+                            <span class="reco-cta">Ver <i class="fas fa-chevron-right"></i></span>
+                        </a>`).join('')}
+                    </div>
+                </div>`;
     }
 
     const VIEWS = {
@@ -525,6 +573,7 @@
                 <h1 class="h2">¡Ya casi, ${esc(firstName())}!</h1>
                 <p class="lead">Completa tu pago ${EN_LINEA ? '' : 'con Nequi '}en la página de Wompi. Apenas se apruebe, te enviamos ${C.entrega} en PDF a <b>${esc(S.user.email)}</b>.</p>
                 <p class="note"><i class="fas fa-circle-info"></i><span>¿Se cerró la página de pago? Ábrela de nuevo con el botón de abajo. El valor a pagar es <b>${PRECIO_TXT}</b>.</span></p>
+                ${recomendados()}
             </section>
             <div class="actions">
                 <button class="btn btn-outline ${EN_LINEA ? 'online' : 'nequi'}" onclick="F.pagarNequi()"><i class="fas fa-rotate-right"></i> Abrir el pago ${EN_LINEA ? '' : 'con Nequi '}otra vez</button>
@@ -538,6 +587,7 @@
                     <i class="fab fa-whatsapp"></i>
                     <span>¿No se abrió WhatsApp o no alcanzaste a enviar el mensaje? Toca el botón para abrirlo de nuevo.</span>
                 </div>
+                ${recomendados()}
             </section>
             <div class="actions">
                 <button class="btn btn-outline" onclick="F.abrirWhatsApp()"><i class="fab fa-whatsapp"></i> Abrir WhatsApp de nuevo</button>
@@ -758,6 +808,12 @@
             texto: 'Autorizo el tratamiento de mis datos para emitir mi certificado y contactarme sobre este proceso (Ley 1581 de 2012).'
         };
         save();
+        // Para llenar el formulario si después elige otro curso recomendado
+        try {
+            const u = S.user;
+            if (window.CERTITEC_CLIENTE_KEY) localStorage.setItem(window.CERTITEC_CLIENTE_KEY,
+                JSON.stringify({ type: u.type, num: u.num, name: u.name, phone: u.phone, email: u.email }));
+        } catch (e) {}
         trackEvent('registration_submitted', { consentimiento_datos: S.consent });
         createCrmLead();
         go('pedido');
