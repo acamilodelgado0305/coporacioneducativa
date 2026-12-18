@@ -1,298 +1,922 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
     <title>CertiTec Colombia | Certificaciones Profesionales</title>
+    <meta name="description" content="Certificados laborales en línea: presenta el examen gratis, paga solo si apruebas y recibe tu certificado en PDF en tu correo. Manipulación de alimentos, bioseguridad, aseo, bodega, atención al cliente y más." />
     <link rel="icon" href="logopagina.png" type="image/png" />
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-    
+
     <style>
+        /* ═══════════════════════════════════════════════════════════════
+           Inicio CertiTec. Mismos colores con rol fijo del flujo de venta:
+             azul  = confianza y estructura   ámbar = acción principal
+             verde = progreso, acierto, WhatsApp   rojo = obligatorio
+           ═══════════════════════════════════════════════════════════════ */
         :root {
-            --bg: #f8fafc; /* Slate 50 */
-            --ink: #0f172a; /* Slate 900 */
-            --muted: #475569; /* Slate 600 */
-            --panel: #ffffff;
-            --panel-soft: #f1f5f9; /* Slate 100 */
-            --stroke: #e2e8f0; /* Slate 200 */
-            --accent: #1d4ed8; /* Blue 700 */
-            --accent-2: #0ea5e9; /* Sky 500 */
+            --brand: #0158AD;
+            --brand-deep: #012f63;
+            --brand-soft: #eff6ff;
+            --brand-line: #bfdbfe;
+            --ink: #0f172a;
+            --text: #334155;
+            --muted: #64748b;
+            --line: #e2e8f0;
+            --bg: #f6f8fc;
+            --action-1: #FFCD57;
+            --action-2: #F5AE14;
+            --ok: #16a34a;
+            --ok-bg: #f0fdf4;
+            --ok-line: #bbf7d0;
+            --wa: #25D366;
+            --red: #dc2626;
+            --ease: cubic-bezier(.16,1,.3,1);
+            --radius: 18px;
         }
-        body { font-family: "Poppins", sans-serif; background-color: var(--bg); color: var(--ink); }
-        
-        /* Efecto Glow en tarjetas */
-        .premium-card {
-            background: var(--panel);
-            border: 1px solid var(--stroke);
-            box-shadow: 0 12px 30px -18px rgba(15, 23, 42, 0.25);
-            transition: all 0.3s ease;
-        }
-        .premium-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--accent-2);
-            box-shadow: 0 16px 40px -18px rgba(2, 132, 199, 0.35);
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 76px; }
+        body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+        img { display: block; max-width: 100%; height: auto; }
+        a { color: inherit; }
+        button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+        input { font: inherit; }
+        .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+        .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-        /* BotÃ³n Gradiente */
-        .btn-gradient {
-            background: linear-gradient(135deg, var(--accent-2) 0%, var(--accent) 100%);
-            transition: all 0.3s ease;
+        /* ── Botones ── */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+            min-height: 54px; padding: 0 26px; border-radius: 14px;
+            font-size: 16px; font-weight: 800; text-decoration: none;
+            transition: transform .12s, filter .15s, box-shadow .2s, background .2s;
         }
-        .btn-gradient:hover {
-            filter: brightness(1.1);
-            box-shadow: 0 0 15px rgba(14, 165, 233, 0.35);
+        .btn:active { transform: scale(.97); }
+        .btn-primary {
+            background: linear-gradient(180deg, var(--action-1), var(--action-2)); color: #111827;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 12px 24px -12px rgba(214,140,0,.85);
         }
+        .btn-primary:hover { filter: brightness(1.04); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 16px 28px -12px rgba(214,140,0,.9); }
+        .btn-primary i { transition: transform .2s var(--ease); }
+        .btn-primary:hover i { transform: translateX(4px); }
+        .btn-ghost { background: #fff; color: var(--ink); border: 1.5px solid var(--line); }
+        .btn-ghost:hover { border-color: var(--brand-line); background: var(--brand-soft); }
+        .btn-ghost i { color: var(--brand); }
+        .btn-wa { background: var(--wa); color: #fff; box-shadow: 0 12px 24px -12px rgba(22,163,74,.9); }
+        .btn-wa:hover { filter: brightness(1.05); }
+        .btn-wa i { font-size: 20px; }
 
-        /* BotÃ³n WhatsApp Flotante */
-        .whatsapp-float {
-            position: fixed; bottom: 20px; right: 20px; z-index: 100;
-            background-color: #25d366; color: white;
-            width: 60px; height: 60px; border-radius: 50%;
+        /* ── Títulos de sección ── */
+        .eyebrow { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); }
+        .h2 { font-size: clamp(26px, 4.4vw, 38px); line-height: 1.12; font-weight: 900; letter-spacing: -.025em; margin-top: 8px; }
+        .h2 span { color: var(--brand); }
+        .sec-lead { margin-top: 10px; font-size: 16px; line-height: 1.55; color: var(--muted); max-width: 620px; }
+        section { position: relative; }
+        .sec { padding: 72px 0; }
+
+        /* ── Aparecer al hacer scroll ── */
+        .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: var(--d, 0s); }
+        .reveal.in { opacity: 1; transform: none; }
+
+        /* ═════════════ Hero ═════════════ */
+        .hero { padding: 44px 0 64px; overflow: hidden; background:
+            radial-gradient(800px 420px at 85% 0%, rgba(1,88,173,.13), transparent 65%),
+            radial-gradient(700px 380px at 0% 30%, rgba(245,174,20,.10), transparent 60%), #fff; }
+        .hero-grid { display: grid; gap: 40px; align-items: center; }
+        .pill {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 7px 14px 7px 10px; border-radius: 999px;
+            background: #fff; border: 1px solid var(--line); box-shadow: 0 4px 14px -8px rgba(15,23,42,.25);
+            font-size: 12.5px; font-weight: 700; color: var(--text);
+        }
+        .pill .dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+        .pill .dot::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--ok); animation: ping 1.8s infinite; }
+        @keyframes ping { 0% { transform: scale(1); opacity: .7; } 80%, 100% { transform: scale(2.6); opacity: 0; } }
+        .h1 { margin-top: 18px; font-size: clamp(34px, 6.4vw, 58px); line-height: 1.04; font-weight: 900; letter-spacing: -.035em; }
+        .h1 .hl { position: relative; color: var(--brand); white-space: nowrap; }
+        .h1 .hl svg { position: absolute; left: 0; right: 0; bottom: -10px; width: 100%; height: 14px; overflow: visible; }
+        .h1 .hl path { stroke-dasharray: 320; stroke-dashoffset: 320; animation: draw 1s .6s var(--ease) forwards; }
+        @keyframes draw { to { stroke-dashoffset: 0; } }
+        .hero-lead { margin-top: 22px; font-size: 17.5px; line-height: 1.55; color: #475569; max-width: 540px; }
+        .hero-lead b { color: var(--ink); }
+        .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+        .hero-stats { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 32px; padding-top: 24px; border-top: 1px dashed var(--line); }
+        .stat b { display: block; font-size: 24px; font-weight: 900; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+        .stat span { font-size: 13px; color: var(--muted); font-weight: 500; }
+
+        /* Composición: certificado + carné + avisos del proceso */
+        .hero-visual { position: relative; width: 100%; max-width: 460px; margin: 0 auto; aspect-ratio: 1 / 1.02; }
+        .doc {
+            position: absolute; left: 4%; top: 2%; width: 78%;
+            background: #fff; border-radius: 14px; overflow: hidden;
+            box-shadow: 0 2px 4px rgba(15,23,42,.06), 0 30px 60px -28px rgba(15,23,42,.45);
+            transform: rotate(-4deg); animation: floatA 7s ease-in-out infinite;
+        }
+        .doc img { width: 100%; height: auto; }
+        /* El nombre se escribe solo sobre la franja "TU NOMBRE AQUÍ" del certificado */
+        .doc-name {
+            position: absolute; left: 28.6%; width: 44.2%; top: 28.2%; height: 3.6%;
             display: flex; align-items: center; justify-content: center;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-            transition: transform 0.3s;
+            background: #2a4b9b; color: #fff; font-size: clamp(7px, 1.6vw, 10.5px); font-weight: 800; letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; overflow: hidden;
         }
-        .whatsapp-float:hover { transform: scale(1.1); }
-    </style>
-    <!-- Fallback anti-CDN: la clase .hidden solo existe dentro de Tailwind (CDN).
-         Si cdn.tailwindcss.com falla, es bloqueado o tarda en ejecutarse, sin esta
-         regla los modales (.modal-backdrop tiene display:flex propio) se pintan
-         todos a la vez. Va sin !important para que Tailwind, al cargar, conserve
-         la prioridad en los overrides responsive (sm:block, md:flex, md:hidden). -->
-    <style>
-        .hidden { display: none; }
-        .modal-backdrop.hidden { display: none !important; }
+        .doc-name .caret { display: inline-block; width: 1px; height: 1.1em; margin-left: 1px; background: #fff; animation: blink 1s steps(1) infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+        .carne {
+            position: absolute; right: 0; bottom: 6%; width: 62%;
+            border-radius: 12px; overflow: hidden; background: #fff;
+            box-shadow: 0 2px 4px rgba(15,23,42,.08), 0 26px 50px -22px rgba(15,23,42,.55);
+            transform: rotate(5deg); animation: floatB 8s ease-in-out infinite;
+        }
+        @keyframes floatA { 0%,100% { transform: rotate(-4deg) translateY(0); } 50% { transform: rotate(-3deg) translateY(-8px); } }
+        @keyframes floatB { 0%,100% { transform: rotate(5deg) translateY(0); } 50% { transform: rotate(4deg) translateY(-10px); } }
+        .chip {
+            position: absolute; z-index: 3;
+            display: flex; align-items: center; gap: 10px;
+            padding: 9px 14px 9px 9px; border-radius: 14px;
+            background: rgba(255,255,255,.97); border: 1px solid var(--line);
+            box-shadow: 0 14px 30px -14px rgba(15,23,42,.45);
+            font-size: 12.5px; line-height: 1.2; color: var(--muted); white-space: nowrap;
+            opacity: 0; transform: translateY(10px) scale(.95);
+            animation: chipIn .6s var(--ease) forwards, bob 5s ease-in-out infinite;
+        }
+        .chip b { display: block; font-size: 13.5px; color: var(--ink); font-weight: 800; }
+        .chip .ic { width: 32px; height: 32px; flex-shrink: 0; border-radius: 10px; display: grid; place-items: center; font-size: 15px; }
+        .chip-1 { left: -2%; top: 46%; animation-delay: .9s, 1.5s; }
+        .chip-1 .ic { background: var(--ok-bg); color: var(--ok); }
+        .chip-2 { right: -1%; top: 10%; animation-delay: 1.5s, 2.1s; }
+        .chip-2 .ic { background: var(--brand-soft); color: var(--brand); }
+        .chip-3 { left: 6%; bottom: 0; animation-delay: 2.1s, 2.7s; }
+        .chip-3 .ic { background: #fff7e6; color: #d97706; }
+        @keyframes chipIn { to { opacity: 1; transform: none; } }
+        @keyframes bob { 0%,100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+
+        /* ═════════════ Franja de confianza ═════════════ */
+        .trust { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+        .trust-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); }
+        .trust-item { display: flex; align-items: center; gap: 12px; padding: 18px 16px; background: #fff; }
+        .trust-item i { width: 40px; height: 40px; flex-shrink: 0; display: grid; place-items: center; border-radius: 12px; background: var(--brand-soft); color: var(--brand); font-size: 17px; transition: transform .3s var(--ease); }
+        .trust-item:hover i { transform: rotate(-8deg) scale(1.08); }
+        .trust-item b { display: block; font-size: 14px; font-weight: 800; }
+        .trust-item span { font-size: 12.5px; color: var(--muted); }
+
+        /* ═════════════ Catálogo ═════════════ */
+        .finder { margin-top: 28px; display: grid; gap: 14px; }
+        .search { position: relative; max-width: 460px; }
+        .search i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; transition: color .2s; }
+        .search input {
+            width: 100%; height: 52px; padding: 0 44px 0 44px; border-radius: 14px;
+            border: 1.5px solid var(--line); background: #fff; font-size: 16px; color: var(--ink);
+            transition: border-color .2s, box-shadow .2s;
+        }
+        .search input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 4px rgba(1,88,173,.12); }
+        .search input:focus + i, .search:focus-within i.fa-magnifying-glass { color: var(--brand); }
+        .search .clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 10px; color: var(--muted); }
+        .search .clear:hover { background: #f1f5f9; }
+        .chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px; margin: 0 -20px; padding-left: 20px; padding-right: 20px; scrollbar-width: none; }
+        .chips::-webkit-scrollbar { display: none; }
+        .fchip {
+            flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px;
+            height: 42px; padding: 0 16px; border-radius: 999px;
+            background: #fff; border: 1.5px solid var(--line);
+            font-size: 14px; font-weight: 700; color: var(--text);
+            transition: background .2s, border-color .2s, color .2s, transform .12s;
+        }
+        .fchip:hover { border-color: var(--brand-line); }
+        .fchip:active { transform: scale(.96); }
+        .fchip i { font-size: 14px; color: var(--muted); transition: color .2s; }
+        .fchip .n { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 99px; display: grid; place-items: center; font-size: 11.5px; background: #f1f5f9; color: var(--muted); transition: background .2s, color .2s; }
+        .fchip[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+        .fchip[aria-pressed="true"] i { color: #fff; }
+        .fchip[aria-pressed="true"] .n { background: rgba(255,255,255,.2); color: #fff; }
+
+        .tip {
+            display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease), margin .45s var(--ease);
+        }
+        .tip.show { grid-template-rows: 1fr; margin-top: 2px; }
+        .tip > div { overflow: hidden; }
+        .tip p {
+            display: flex; gap: 12px; align-items: flex-start;
+            padding: 14px 16px; border-radius: 14px;
+            background: var(--brand-soft); border: 1px solid var(--brand-line);
+            font-size: 14px; line-height: 1.5; color: var(--text);
+        }
+        .tip p i { margin-top: 2px; color: var(--brand); font-size: 16px; }
+        .tip p b { color: var(--ink); }
+
+        .grid { display: grid; gap: 18px; margin-top: 22px; }
+        .card {
+            position: relative; display: flex; flex-direction: column;
+            background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+            box-shadow: 0 1px 2px rgba(15,23,42,.04);
+            transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s;
+            cursor: pointer; text-align: left; width: 100%;
+        }
+        .card:hover { transform: translateY(-4px); border-color: var(--brand-line); box-shadow: 0 24px 44px -26px rgba(1,88,173,.45); }
+        .card:focus-visible { outline: 3px solid rgba(1,88,173,.35); outline-offset: 2px; }
+        .card.pop { animation: pop .5s var(--ease) both; animation-delay: var(--d, 0s); }
+        @keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+        .card-media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: linear-gradient(135deg, #dbeafe, #eff6ff); }
+        .card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+        .card:hover .card-media img { transform: scale(1.06); }
+        .card-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(15,23,42,.35)); }
+        .card-media .art { position: absolute; inset: 0; display: grid; place-items: center; font-size: 54px; color: rgba(1,88,173,.55);
+            background: radial-gradient(circle at 30% 30%, #fff 0, transparent 45%), linear-gradient(135deg, #ccfbf1, #dbeafe); }
+        .card-media .art i { transition: transform .6s var(--ease); }
+        .card:hover .card-media .art i { transform: rotate(-10deg) scale(1.1); }
+        .badge {
+            position: absolute; z-index: 2; top: 12px; left: 12px;
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 6px 10px; border-radius: 9px;
+            font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+            background: rgba(255,255,255,.96); color: var(--brand);
+        }
+        .badge.red { background: var(--red); color: #fff; }
+        .badge.dark { background: var(--ink); color: #fff; }
+        .card-hours { position: absolute; z-index: 2; right: 12px; bottom: 12px; padding: 5px 9px; border-radius: 8px; background: rgba(15,23,42,.72); color: #fff; font-size: 11.5px; font-weight: 700; backdrop-filter: blur(4px); }
+        .card-body { display: flex; flex-direction: column; flex: 1; padding: 18px 18px 16px; }
+        .card h3 { font-size: 19px; font-weight: 900; letter-spacing: -.015em; line-height: 1.2; }
+        .card .desc { margin-top: 6px; font-size: 14px; line-height: 1.5; color: var(--muted); flex: 1; }
+        .card .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+        .card .meta span { display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 8px; background: #f8fafc; border: 1px solid #eef2f7; font-size: 12px; font-weight: 600; color: var(--text); }
+        .card .meta i { color: var(--ok); font-size: 11px; }
+        .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px solid #f1f5f9; }
+        .price { font-size: 24px; font-weight: 900; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+        .price small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: 0; margin-top: 1px; }
+        .card .go { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 14px; border-radius: 11px; background: var(--brand-soft); color: var(--brand); font-size: 14px; font-weight: 800; transition: background .2s, color .2s; }
+        .card .go i { transition: transform .25s var(--ease); }
+        .card:hover .go { background: var(--brand); color: #fff; }
+        .card:hover .go i { transform: translateX(3px); }
+        .empty { display: none; margin-top: 22px; padding: 34px 20px; text-align: center; border: 1.5px dashed var(--line); border-radius: var(--radius); background: #fff; color: var(--muted); font-size: 15px; }
+        .empty.show { display: block; animation: pop .4s var(--ease); }
+        .empty b { display: block; color: var(--ink); font-size: 17px; margin-bottom: 6px; }
+        .empty a { color: var(--brand); font-weight: 800; }
+
+        /* ═════════════ Cómo funciona ═════════════ */
+        .how { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+        .steps { position: relative; list-style: none; display: grid; gap: 26px; margin-top: 40px; }
+        .steps .track { position: absolute; left: 27px; top: 28px; bottom: 28px; width: 3px; border-radius: 3px; background: #e8edf4; overflow: hidden; }
+        .steps .track i { position: absolute; left: 0; top: 0; width: 100%; height: 0; background: linear-gradient(180deg, var(--brand), var(--ok)); transition: height 1.6s var(--ease) .2s; }
+        .steps.in .track i { height: 100%; }
+        .step { position: relative; display: flex; gap: 18px; align-items: flex-start; }
+        .step-ic {
+            position: relative; z-index: 1; width: 56px; height: 56px; flex-shrink: 0;
+            display: grid; place-items: center; border-radius: 18px;
+            background: #fff; border: 2px solid #e8edf4; color: var(--muted); font-size: 21px;
+            transition: background .4s, border-color .4s, color .4s, transform .4s var(--ease);
+            transition-delay: var(--d, 0s);
+        }
+        .steps.in .step-ic { background: var(--brand); border-color: var(--brand); color: #fff; transform: scale(1.04); }
+        .steps.in .step:last-child .step-ic { background: var(--ok); border-color: var(--ok); }
+        .step-ic .num { position: absolute; top: -7px; right: -7px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--action-2); color: #111827; font-size: 11px; font-weight: 900; border: 2px solid #fff; }
+        .step h3 { font-size: 18px; font-weight: 800; letter-spacing: -.01em; padding-top: 4px; }
+        .step p { margin-top: 5px; font-size: 14.5px; line-height: 1.55; color: var(--muted); }
+        .step .tag { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 5px 10px; border-radius: 8px; background: var(--ok-bg); border: 1px solid var(--ok-line); color: #166534; font-size: 12px; font-weight: 700; }
+        .pay-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+        .pay-row span { padding: 4px 9px; border-radius: 7px; border: 1px solid var(--line); background: #fff; font-size: 11.5px; font-weight: 800; color: var(--text); }
+
+        /* ═════════════ Lo que recibes ═════════════ */
+        .get-grid { display: grid; gap: 36px; align-items: center; }
+        .get-visual { position: relative; max-width: 420px; margin: 0 auto; width: 100%; }
+        .get-visual .paper { border-radius: 16px; overflow: hidden; background: #fff; border: 1px solid var(--line); box-shadow: 0 40px 70px -40px rgba(15,23,42,.5); transform: perspective(1000px) rotateY(-8deg) rotateX(4deg); transition: transform .8s var(--ease); }
+        .get-visual:hover .paper { transform: perspective(1000px) rotateY(0) rotateX(0); }
+        .get-visual .seal {
+            position: absolute; right: -10px; bottom: -14px; width: 104px; height: 104px; border-radius: 50%;
+            display: grid; place-items: center; text-align: center;
+            background: var(--ok); color: #fff; font-size: 11px; font-weight: 800; line-height: 1.2; letter-spacing: .03em; text-transform: uppercase;
+            box-shadow: 0 16px 30px -12px rgba(22,163,74,.7);
+        }
+        .get-visual .seal i { display: block; font-size: 24px; margin-bottom: 4px; }
+        .get-visual .seal::before { content: ''; position: absolute; inset: 6px; border-radius: 50%; border: 1.5px dashed rgba(255,255,255,.6); animation: spin 18s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .feats { list-style: none; display: grid; gap: 14px; margin-top: 26px; }
+        .feat { display: flex; gap: 14px; padding: 16px; border-radius: 16px; background: #fff; border: 1px solid var(--line); transition: border-color .25s, transform .25s var(--ease), box-shadow .25s; }
+        .feat:hover { border-color: var(--brand-line); transform: translateX(4px); box-shadow: 0 14px 28px -22px rgba(1,88,173,.5); }
+        .feat > i { width: 42px; height: 42px; flex-shrink: 0; display: grid; place-items: center; border-radius: 12px; background: var(--brand-soft); color: var(--brand); font-size: 18px; }
+        .feat b { display: block; font-size: 15.5px; font-weight: 800; }
+        .feat span { display: block; margin-top: 3px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+        .feat a { color: var(--brand); font-weight: 700; }
+
+        /* ═════════════ Empresas ═════════════ */
+        .biz {
+            position: relative; overflow: hidden; border-radius: 26px; padding: 34px 24px;
+            background: radial-gradient(600px 300px at 100% 0%, rgba(59,156,255,.35), transparent 60%), linear-gradient(135deg, var(--brand-deep), var(--brand));
+            color: #fff; display: grid; gap: 22px; align-items: center;
+        }
+        .biz::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.12) 1px, transparent 1px); background-size: 18px 18px; mask-image: linear-gradient(90deg, transparent, #000 70%); pointer-events: none; }
+        .biz > * { position: relative; }
+        .biz .eyebrow { color: #93c5fd; }
+        .biz h2 { font-size: clamp(24px, 4vw, 34px); line-height: 1.15; font-weight: 900; letter-spacing: -.02em; margin-top: 8px; }
+        .biz p { margin-top: 10px; font-size: 15.5px; line-height: 1.55; color: #dbeafe; max-width: 560px; }
+        .biz ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px; font-size: 14px; font-weight: 600; color: #fff; }
+        .biz ul i { color: #86efac; margin-right: 6px; }
+
+        /* ═════════════ Preguntas ═════════════ */
+        .faq { display: grid; gap: 10px; margin-top: 30px; max-width: 820px; }
+        .faq details { background: #fff; border: 1px solid var(--line); border-radius: 16px; transition: border-color .25s, box-shadow .25s; }
+        .faq details[open] { border-color: var(--brand-line); box-shadow: 0 14px 30px -24px rgba(1,88,173,.5); }
+        .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 18px; font-size: 16px; font-weight: 800; line-height: 1.35; cursor: pointer; list-style: none; }
+        .faq summary::-webkit-details-marker { display: none; }
+        .faq summary .pm { position: relative; width: 28px; height: 28px; flex-shrink: 0; border-radius: 50%; background: var(--brand-soft); transition: background .25s, transform .35s var(--ease); }
+        .faq summary .pm::before, .faq summary .pm::after { content: ''; position: absolute; left: 50%; top: 50%; width: 11px; height: 2px; border-radius: 2px; background: var(--brand); transform: translate(-50%,-50%); transition: transform .35s var(--ease), background .25s; }
+        .faq summary .pm::after { transform: translate(-50%,-50%) rotate(90deg); }
+        .faq details[open] .pm { background: var(--brand); transform: rotate(180deg); }
+        .faq details[open] .pm::before, .faq details[open] .pm::after { background: #fff; }
+        .faq details[open] .pm::after { transform: translate(-50%,-50%) rotate(0deg); }
+        .faq .ans { padding: 0 18px 18px; font-size: 15px; line-height: 1.6; color: var(--muted); animation: ansIn .4s var(--ease); }
+        .faq .ans a { color: var(--brand); font-weight: 700; }
+        @keyframes ansIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+        /* ═════════════ Cierre y pie ═════════════ */
+        .final { text-align: center; padding: 72px 0 84px; }
+        .final .h2 { max-width: 640px; margin-left: auto; margin-right: auto; }
+        .final .sec-lead { margin-left: auto; margin-right: auto; }
+        .final .hero-ctas { justify-content: center; }
+        footer { background: #fff; border-top: 1px solid var(--line); padding: 36px 0 calc(36px + env(safe-area-inset-bottom)); }
+        .foot { display: grid; gap: 20px; font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+        .foot .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; color: var(--ink); font-size: 16px; }
+        .foot .brand img { height: 32px; width: auto; }
+        .foot .brand span { color: var(--brand); }
+        .foot nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+        .foot nav a { text-decoration: none; font-weight: 600; color: var(--text); }
+        .foot nav a:hover { color: var(--brand); }
+
+        .wa-float {
+            position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 60;
+            width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center;
+            background: var(--wa); color: #fff; font-size: 30px; text-decoration: none;
+            box-shadow: 0 14px 28px -10px rgba(22,163,74,.8);
+            transform: scale(0); animation: waIn .5s 1.2s var(--ease) forwards;
+            transition: transform .2s var(--ease);
+        }
+        .wa-float::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--wa); z-index: -1; animation: ping 2.4s 2s infinite; }
+        .wa-float:hover { transform: scale(1.08); }
+        @keyframes waIn { to { transform: scale(1); } }
+
+        /* ═════════════ Detalle del curso (hoja) ═════════════ */
+        dialog.sheet {
+            margin: auto auto 0; width: 100%; max-width: 560px; max-height: 92dvh;
+            border: 0; padding: 0; border-radius: 24px 24px 0 0; background: #fff; color: var(--ink);
+            box-shadow: 0 -20px 60px -20px rgba(15,23,42,.5);
+            transform: translateY(100%); transition: transform .45s var(--ease);
+            overflow: hidden; display: flex; flex-direction: column;
+        }
+        dialog.sheet:not([open]) { display: none; }
+        dialog.sheet.open { transform: none; }
+        dialog.sheet::backdrop { background: rgba(15,23,42,0); transition: background .35s; }
+        dialog.sheet.open::backdrop { background: rgba(15,23,42,.55); backdrop-filter: blur(2px); }
+        .sheet-scroll { overflow-y: auto; overscroll-behavior: contain; }
+        .sheet-media { position: relative; aspect-ratio: 16 / 8; background: linear-gradient(135deg, #ccfbf1, #dbeafe); overflow: hidden; }
+        .sheet-media img { width: 100%; height: 100%; object-fit: cover; animation: zoomOut 1.2s var(--ease); }
+        .sheet-media .art { position: absolute; inset: 0; display: grid; place-items: center; font-size: 64px; color: rgba(1,88,173,.55); }
+        @keyframes zoomOut { from { transform: scale(1.12); } to { transform: none; } }
+        .sheet-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,23,42,.25), transparent 40%, rgba(15,23,42,.35)); }
+        .sheet-close { position: absolute; z-index: 2; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.95); color: var(--ink); font-size: 16px; box-shadow: 0 6px 16px -6px rgba(15,23,42,.5); transition: transform .2s var(--ease); }
+        .sheet-close:hover { transform: rotate(90deg); }
+        .sheet-grab { position: absolute; z-index: 2; top: 8px; left: 50%; width: 40px; height: 5px; margin-left: -20px; border-radius: 9px; background: rgba(255,255,255,.85); }
+        .sheet-body { padding: 20px 20px 8px; }
+        .sheet-body .badge { position: static; margin-bottom: 10px; background: var(--brand-soft); }
+        .sheet-body .badge.red { background: var(--red); }
+        .sheet-body .badge.dark { background: var(--ink); }
+        .sheet h2 { font-size: 25px; font-weight: 900; letter-spacing: -.02em; line-height: 1.15; }
+        .sheet .s-lead { margin-top: 8px; font-size: 15px; line-height: 1.55; color: var(--muted); }
+        .s-facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 18px; }
+        .s-fact { padding: 12px; border-radius: 14px; background: #f8fafc; border: 1px solid #eef2f7; opacity: 0; animation: pop .45s var(--ease) forwards; animation-delay: var(--d); }
+        .s-fact span { display: block; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+        .s-fact b { display: block; margin-top: 3px; font-size: 14.5px; font-weight: 800; line-height: 1.3; }
+        .s-h { margin-top: 22px; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+        .s-para { margin-top: 8px; font-size: 15px; line-height: 1.55; color: var(--text); }
+        .s-list { list-style: none; display: grid; gap: 10px; margin-top: 12px; }
+        .s-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.45; color: var(--text); opacity: 0; transform: translateX(-8px); animation: liIn .45s var(--ease) forwards; animation-delay: var(--d); }
+        .s-list li i { margin-top: 3px; color: var(--ok); }
+        @keyframes liIn { to { opacity: 1; transform: none; } }
+        .s-note { display: flex; gap: 10px; margin-top: 18px; padding: 12px 14px; border-radius: 12px; background: var(--ok-bg); border: 1px solid var(--ok-line); font-size: 13.5px; line-height: 1.5; color: #166534; }
+        .s-note i { margin-top: 3px; }
+        .sheet-actions { display: grid; gap: 8px; padding: 14px 20px calc(16px + env(safe-area-inset-bottom)); border-top: 1px solid #eef2f7; background: #fff; }
+        .sheet-actions .row { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+        .sheet-actions .btn { flex: 1; }
+        .sheet-actions .link { justify-self: center; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; font-size: 14px; font-weight: 700; color: var(--text); text-decoration: none; }
+        .sheet-actions .link i { color: var(--wa); font-size: 18px; }
+        .sheet-actions .link:hover { color: var(--brand); }
+
+        /* ═════════════ Celular ═════════════ */
+        @media (max-width: 559px) {
+            .hero { padding-top: 32px; }
+            .hero-ctas .btn { flex: 1 1 100%; }
+            .hero-stats { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 10px; }
+            .stat b { font-size: 21px; }
+            .stat span { font-size: 12px; line-height: 1.3; display: block; max-width: 110px; }
+            .hero-visual { max-width: 340px; }
+            .chip { font-size: 11.5px; padding: 7px 11px 7px 7px; }
+            .chip b { font-size: 12.5px; }
+            .chip .ic { width: 28px; height: 28px; font-size: 13px; }
+        }
+
+        /* ═════════════ Escritorio ═════════════ */
+        @media (min-width: 640px) {
+            .grid { grid-template-columns: repeat(2, 1fr); }
+            .trust-row { grid-template-columns: repeat(4, 1fr); }
+            .chips { flex-wrap: wrap; overflow: visible; margin: 0; padding: 2px; }
+            .biz { padding: 44px 40px; }
+        }
+        @media (min-width: 900px) {
+            .hero { padding: 64px 0 88px; }
+            .hero-grid { grid-template-columns: 1.08fr .92fr; gap: 56px; }
+            .grid { grid-template-columns: repeat(3, 1fr); gap: 22px; }
+            .steps { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+            .steps .track { left: 28px; right: calc(25% - 43px); top: 27px; bottom: auto; width: auto; height: 3px; }
+            .steps .track i { height: 100%; width: 0; transition: width 1.6s var(--ease) .2s; }
+            .steps.in .track i { width: 100%; }
+            .step { flex-direction: column; gap: 16px; }
+            .get-grid { grid-template-columns: .9fr 1.1fr; gap: 64px; }
+            .biz { grid-template-columns: 1fr auto; padding: 52px 56px; }
+            .foot { grid-template-columns: 1fr auto; align-items: center; }
+            .sec { padding: 96px 0; }
+            dialog.sheet { margin: auto; border-radius: 24px; max-height: 88vh; transform: translateY(24px) scale(.97); opacity: 0; transition: transform .4s var(--ease), opacity .3s; }
+            dialog.sheet.open { transform: none; opacity: 1; }
+            .sheet-grab { display: none; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+            .reveal { opacity: 1; transform: none; }
+        }
     </style>
 </head>
-<body class="antialiased selection:bg-blue-500 selection:text-white">
+<body>
 
     <site-header logo-src="logof.png"></site-header>
     <script src="components/header.js"></script>
 
-    <section class="relative pt-20 pb-32 px-4 overflow-hidden">
-        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-full z-0 opacity-20 pointer-events-none">
-            <div class="absolute top-20 left-10 w-72 h-72 bg-sky-300 rounded-full mix-blend-multiply filter blur-3xl animate-pulse"></div>
-            <div class="absolute bottom-20 right-10 w-72 h-72 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl animate-pulse" style="animation-delay: 2s"></div>
-        </div>
-
-        <div class="container mx-auto max-w-3xl text-center relative z-10">
-            <div class="inline-flex items-center bg-white/70 border border-slate-200 rounded-full px-3 py-1 mb-6">
-                <span class="flex h-2 w-2 rounded-full bg-green-500 mr-2 animate-ping"></span>
-                <span class="text-xs text-slate-600 font-medium">Certificaciones Legales </span>
+    <!-- ═════════════ Hero ═════════════ -->
+    <section class="hero">
+        <div class="wrap hero-grid">
+            <div>
+                <span class="pill reveal"><span class="dot"></span> Certificados verificables en línea</span>
+                <h1 class="h1 reveal" style="--d:.08s">Tu certificado laboral, <span class="hl">hoy mismo<svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10 C 80 2, 200 2, 297 8" fill="none" stroke="#F5AE14" stroke-width="5" stroke-linecap="round"/></svg></span> y desde tu celular</h1>
+                <p class="hero-lead reveal" style="--d:.16s">Presenta el examen <b>gratis</b>, paga <b>solo si apruebas</b> y recibe tu certificado en PDF en tu correo. Tu empresa lo verifica en línea con tu número de documento.</p>
+                <div class="hero-ctas reveal" style="--d:.24s">
+                    <a class="btn btn-primary" href="#cursos">Ver los cursos <i class="fas fa-arrow-right"></i></a>
+                    <a class="btn btn-ghost" href="verificacion.html"><i class="fas fa-magnifying-glass"></i> Verificar un certificado</a>
+                </div>
+                <div class="hero-stats reveal" style="--d:.32s">
+                    <div class="stat"><b data-count="5000" data-prefix="+">+5.000</b><span>estudiantes certificados</span></div>
+                    <div class="stat"><b id="stat-cursos">8</b><span>cursos y diplomados</span></div>
+                    <div class="stat"><b>100%</b><span>en línea, sin filas</span></div>
+                </div>
             </div>
-            
-            <h1 class="text-4xl md:text-6xl font-black text-slate-900 mb-6 leading-tight tracking-tight">
-                Impulsa tu Hoja de Vida <br>
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 to-blue-700">Sin Salir de Casa</span>
-            </h1>
-            
-            <p class="text-lg text-slate-600 mb-10 max-w-xl mx-auto">
-                Plataforma líder en cursos cortos y diplomados con validez nacional. Estudia, aprueba y descarga tu certificado el mismo día.
-            </p>
-            
-            <div class="flex flex-col sm:flex-row justify-center gap-4">
-                <a href="#cursos" class="btn-gradient text-white font-bold py-4 px-8 rounded-xl shadow-lg shadow-blue-500/20">
-                    Ver Catalogo de Cursos
-                </a>
-                <a href="https://wa.me/573107941580" target="_blank" class="bg-white hover:bg-slate-50 text-slate-900 font-bold py-4 px-8 rounded-xl border border-slate-200 transition">
-                    Hablar con Asesor
-                </a>
+
+            <div class="hero-visual reveal" style="--d:.2s" aria-hidden="true">
+                <div class="doc">
+                    <img src="img/landing/certificado.jpg" alt="" width="720" height="713" fetchpriority="high">
+                    <span class="doc-name"><span id="doc-name-txt"></span><span class="caret"></span></span>
+                </div>
+                <div class="carne"><img src="img/landing/carnet.jpg" alt="" width="720" height="405"></div>
+                <div class="chip chip-1"><span class="ic"><i class="fas fa-circle-check"></i></span><span><b>¡Aprobaste!</b>Examen 9 de 10</span></div>
+                <div class="chip chip-2"><span class="ic"><i class="fas fa-envelope-open-text"></i></span><span><b>Enviado a tu correo</b>Certificado en PDF</span></div>
+                <div class="chip chip-3"><span class="ic"><i class="fas fa-qrcode"></i></span><span><b>Verificable</b>Con tu número de documento</span></div>
             </div>
         </div>
     </section>
 
-    <section id="cursos" class="py-16 bg-slate-50 border-y border-slate-200">
-        <div class="container mx-auto max-w-5xl px-4">
-            <div class="flex flex-col md:flex-row justify-between items-end mb-10 gap-4">
+    <!-- ═════════════ Confianza ═════════════ -->
+    <div class="trust">
+        <div class="wrap" style="padding:0">
+            <div class="trust-row">
+                <div class="trust-item reveal"><i class="fas fa-gift"></i><div><b>Examen gratis</b><span>Pagas solo si apruebas</span></div></div>
+                <div class="trust-item reveal" style="--d:.06s"><i class="fas fa-bolt"></i><div><b>Entrega el mismo día</b><span>En PDF, a tu correo</span></div></div>
+                <div class="trust-item reveal" style="--d:.12s"><i class="fas fa-shield-halved"></i><div><b>Verificable en línea</b><span>Con tu documento</span></div></div>
+                <div class="trust-item reveal" style="--d:.18s"><i class="fas fa-building-columns"></i><div><b>Alianza Capacitarte</b><span>NIT 712.121.85-2</span></div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═════════════ Catálogo ═════════════ -->
+    <section id="cursos" class="sec">
+        <div class="wrap">
+            <span class="eyebrow reveal"><i class="fas fa-layer-group"></i> Catálogo</span>
+            <h2 class="h2 reveal" style="--d:.06s">¿En qué trabajas? <span>Encuentra tu certificado</span></h2>
+            <p class="sec-lead reveal" style="--d:.12s">Elige tu área o busca por palabra. Toca un curso para ver qué aprendes, qué recibes y cuánto cuesta.</p>
+
+            <div class="finder reveal" style="--d:.18s">
+                <label class="search">
+                    <span class="sr-only">Buscar curso</span>
+                    <input id="q" type="search" placeholder="Busca: cocina, hospital, bodega, ventas…" autocomplete="off" enterkeyhint="search">
+                    <i class="fas fa-magnifying-glass"></i>
+                    <button type="button" class="clear" id="q-clear" aria-label="Borrar búsqueda" hidden><i class="fas fa-xmark"></i></button>
+                </label>
+                <div class="chips" id="chips" role="group" aria-label="Filtrar por área de trabajo"></div>
+                <div class="tip" id="tip" aria-live="polite"><div><p><i class="fas fa-lightbulb"></i><span id="tip-txt"></span></p></div></div>
+            </div>
+
+            <div class="grid" id="grid"></div>
+            <div class="empty" id="empty"><b>No encontramos ese curso</b>Escríbenos y te contamos si lo tenemos o cuál te sirve. <a href="https://wa.me/573107941580?text=Hola%2C%20estoy%20buscando%20un%20curso%20y%20no%20lo%20encuentro%20en%20la%20p%C3%A1gina." target="_blank" rel="noopener">Preguntar por WhatsApp</a></div>
+            <noscript><p class="empty show">Activa JavaScript para ver el catálogo, o escríbenos por <a href="https://wa.me/573107941580">WhatsApp</a>.</p></noscript>
+        </div>
+    </section>
+
+    <!-- ═════════════ Cómo funciona ═════════════ -->
+    <section id="como-funciona" class="sec how">
+        <div class="wrap">
+            <span class="eyebrow reveal"><i class="fas fa-route"></i> Cómo funciona</span>
+            <h2 class="h2 reveal" style="--d:.06s">De cero a certificado <span>en 4 pasos</span></h2>
+            <p class="sec-lead reveal" style="--d:.12s">Todo desde tu celular. Sin registrarte, sin filas y sin pagar por adelantado.</p>
+
+            <ol class="steps" id="steps">
+                <span class="track" aria-hidden="true"><i></i></span>
+                <li class="step" style="--d:.1s">
+                    <span class="step-ic"><i class="fas fa-hand-pointer"></i><span class="num">1</span></span>
+                    <div><h3>Elige tu curso</h3><p>Según tu trabajo o lo que te pide la empresa.</p></div>
+                </li>
+                <li class="step" style="--d:.5s">
+                    <span class="step-ic"><i class="fas fa-list-check"></i><span class="num">2</span></span>
+                    <div><h3>Presenta el examen gratis</h3><p>Preguntas cortas, en pocos minutos. Si no apruebas, lo intentas otra vez sin costo.</p><span class="tag"><i class="fas fa-gift"></i> Gratis e ilimitado</span></div>
+                </li>
+                <li class="step" style="--d:.9s">
+                    <span class="step-ic"><i class="fas fa-credit-card"></i><span class="num">3</span></span>
+                    <div><h3>Paga solo si apruebas</h3><p>En línea en la página segura de Wompi (Bancolombia), o por WhatsApp.</p><div class="pay-row"><span>Nequi</span><span>PSE</span><span>Bancolombia</span><span>Tarjeta</span></div></div>
+                </li>
+                <li class="step" style="--d:1.3s">
+                    <span class="step-ic"><i class="fas fa-envelope-circle-check"></i><span class="num">4</span></span>
+                    <div><h3>Recíbelo en tu correo</h3><p>Tu certificado en PDF, listo para imprimir, enviar o adjuntar a tu hoja de vida.</p></div>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- ═════════════ Lo que recibes ═════════════ -->
+    <section class="sec">
+        <div class="wrap get-grid">
+            <div class="get-visual reveal">
+                <div class="paper"><img src="img/landing/certificado.jpg" alt="Ejemplo del certificado de Alianza Capacitarte con el nombre y documento del estudiante" width="720" height="713" loading="lazy"></div>
+                <div class="seal"><span><i class="fas fa-shield-halved"></i>Verificable<br>en línea</span></div>
+            </div>
+            <div>
+                <span class="eyebrow reveal"><i class="fas fa-award"></i> Lo que recibes</span>
+                <h2 class="h2 reveal" style="--d:.06s">Un certificado que <span>tu empresa puede comprobar</span></h2>
+                <ul class="feats">
+                    <li class="feat reveal" style="--d:.1s"><i class="fas fa-magnifying-glass"></i><div><b>Verificación con tu documento</b><span>Cualquier empleador o inspector lo consulta en nuestra <a href="verificacion.html">página de verificación</a>.</span></div></li>
+                    <li class="feat reveal" style="--d:.16s"><i class="fas fa-file-pdf"></i><div><b>En PDF, a tu correo</b><span>Con tu nombre tal cual lo registras. Lo imprimes o lo envías cuando lo necesites.</span></div></li>
+                    <li class="feat reveal" style="--d:.22s"><i class="fas fa-building-columns"></i><div><b>Emitido por Alianza Capacitarte</b><span>NIT 712.121.85-2. Constancia de capacitación para tu empresa o tu hoja de vida.</span></div></li>
+                    <li class="feat reveal" style="--d:.28s"><i class="fas fa-utensils"></i><div><b>Manipulación de Alimentos, válido ante Salud</b><span>Cumple la Resolución 2674 de 2013, con aval de la Seccional de Salud de Antioquia (CSO-2018).</span></div></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═════════════ Empresas ═════════════ -->
+    <section class="sec" style="padding-top:0">
+        <div class="wrap">
+            <div class="biz reveal">
                 <div>
-                    <h2 class="text-3xl font-bold text-slate-900 mb-2">Nuestros Cursos</h2>
-                    <p class="text-slate-600 text-sm">Selecciona el programa que necesitas para tu trabajo.</p>
+                    <span class="eyebrow"><i class="fas fa-users"></i> Para empresas</span>
+                    <h2>¿Necesitas certificar a todo tu equipo?</h2>
+                    <p>Restaurantes, empresas de aseo, bodegas, clínicas y comercios: te ayudamos a certificar a varios trabajadores a la vez, con un solo contacto.</p>
+                    <ul><li><i class="fas fa-check"></i>Varios trabajadores y cursos</li><li><i class="fas fa-check"></i>Un solo contacto por WhatsApp</li><li><i class="fas fa-check"></i>Verificables en línea</li></ul>
                 </div>
-                <div class="flex gap-2">
-                    <button class="px-4 py-1 rounded-full bg-blue-600 text-white text-xs font-bold">Todos</button>
-                    <button class="px-4 py-1 rounded-full bg-white text-slate-600 text-xs font-bold border border-slate-200 hover:bg-slate-50 transition">Salud</button>
-                    <button class="px-4 py-1 rounded-full bg-white text-slate-600 text-xs font-bold border border-slate-200 hover:bg-slate-50 transition">Logística</button>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                
-                <div class="premium-card rounded-2xl p-6 flex flex-col h-full relative overflow-hidden group">
-                    <div class="absolute top-0 right-0 bg-red-600 text-white text-[10px] font-bold px-2 py-1 rounded-bl-lg z-10">OBLIGATORIO</div>
-                    <div class="w-12 h-12 bg-yellow-500/20 rounded-xl flex items-center justify-center text-yellow-400 text-2xl mb-4 group-hover:scale-110 transition">
-                        <i class="fas fa-utensils"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-slate-900 mb-2">Manipulación de Alimentos</h3>
-                    <p class="text-sm text-slate-600 mb-4 flex-grow">Certificado + Carnet. Cumple con Resolución 2674/2013. Ideal para restaurantes.</p>
-                    <div class="flex items-center justify-between mt-4 pt-4 border-t border-slate-200">
-                        <span class="text-2xl font-bold text-slate-900">$25.000</span>
-                        <a href="servicios/curso-manipulacion-de-alimentos.html" class="text-blue-600 text-sm font-bold hover:text-blue-500 flex items-center">
-                            Iniciar <i class="fas fa-arrow-right ml-2"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="premium-card rounded-2xl p-6 flex flex-col h-full group">
-                    <div class="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center text-blue-400 text-2xl mb-4 group-hover:scale-110 transition">
-                        <i class="fas fa-shield-virus"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-slate-900 mb-2">Bioseguridad Aplicada</h3>
-                    <p class="text-sm text-slate-600 mb-4 flex-grow">Protocolos de seguridad para establecimientos de belleza, salud y estética. Diploma + Certificado.</p>
-                    <div class="flex items-center justify-between mt-4 pt-4 border-t border-slate-200">
-                        <span class="text-2xl font-bold text-slate-900">$34.900</span>
-                        <a href="servicios/curso-bioseguridad-aplicada.html" class="text-blue-600 text-sm font-bold hover:text-blue-500 flex items-center">
-                            Iniciar <i class="fas fa-arrow-right ml-2"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="premium-card rounded-2xl p-6 flex flex-col h-full group">
-                    <div class="w-12 h-12 bg-teal-500/20 rounded-xl flex items-center justify-center text-teal-400 text-2xl mb-4 group-hover:scale-110 transition">
-                        <i class="fas fa-pump-medical"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-slate-900 mb-2">Aseo Hospitalario</h3>
-                    <p class="text-sm text-slate-600 mb-4 flex-grow">Técnicas de limpieza y desinfección en áreas clínicas y hospitalarias.</p>
-                    <div class="flex items-center justify-between mt-4 pt-4 border-t border-slate-200">
-                        <span class="text-2xl font-bold text-slate-900">$50.000</span>
-                        <a href="servicios/curso-limpieza-hospitaria.html" class="text-blue-600 text-sm font-bold hover:text-blue-500 flex items-center">
-                            Iniciar <i class="fas fa-arrow-right ml-2"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="premium-card rounded-2xl p-6 flex flex-col h-full group">
-                    <div class="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center text-orange-400 text-2xl mb-4 group-hover:scale-110 transition">
-                        <i class="fas fa-boxes"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-slate-900 mb-2">Auxiliar de Bodega</h3>
-                    <p class="text-sm text-slate-600 mb-4 flex-grow">Logística, inventarios, picking y packing. Curso completo + Diploma.</p>
-                    <div class="flex items-center justify-between mt-4 pt-4 border-t border-slate-200">
-                        <span class="text-2xl font-bold text-slate-900">$49.900</span>
-                        <a href="servicios/auxiliar-de-bodega.html" class="text-blue-600 text-sm font-bold hover:text-blue-500 flex items-center">
-                            Iniciar <i class="fas fa-arrow-right ml-2"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="premium-card rounded-2xl p-6 flex flex-col h-full relative overflow-hidden group">
-                    <div class="absolute top-0 right-0 bg-sky-600 text-white text-[10px] font-bold px-2 py-1 rounded-bl-lg z-10">NUEVO</div>
-                    <div class="w-12 h-12 bg-teal-500/20 rounded-xl flex items-center justify-center text-teal-500 text-2xl mb-4 group-hover:scale-110 transition">
-                        <i class="fas fa-broom"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-slate-900 mb-2">Servicios de Aseo Generales</h3>
-                    <p class="text-sm text-slate-600 mb-4 flex-grow">Limpieza y desinfección, manejo de químicos y residuos. Diploma + Certificado.</p>
-                    <div class="flex items-center justify-between mt-4 pt-4 border-t border-slate-200">
-                        <span class="text-2xl font-bold text-slate-900">$35.000</span>
-                        <a href="servicios/servicios-de-aseo-generales.html" class="text-blue-600 text-sm font-bold hover:text-blue-500 flex items-center">
-                            Iniciar <i class="fas fa-arrow-right ml-2"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="premium-card rounded-2xl p-6 flex flex-col h-full group">
-                    <div class="w-12 h-12 bg-purple-500/20 rounded-xl flex items-center justify-center text-purple-400 text-2xl mb-4 group-hover:scale-110 transition">
-                        <i class="fas fa-headset"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-slate-900 mb-2">Atención al Cliente</h3>
-                    <p class="text-sm text-slate-600 mb-4 flex-grow">Manejo de PQRS, etiqueta telefónica y clientes difíciles. Diploma + Certificado.</p>
-                    <div class="flex items-center justify-between mt-4 pt-4 border-t border-slate-200">
-                        <span class="text-2xl font-bold text-slate-900">$44.900</span>
-                        <a href="servicios/curso-atencion-al-cliente.html" class="text-blue-600 text-sm font-bold hover:text-blue-500 flex items-center">
-                            Iniciar <i class="fas fa-arrow-right ml-2"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="premium-card rounded-2xl p-6 flex flex-col h-full relative overflow-hidden group">
-                    <div class="absolute top-0 right-0 bg-sky-600 text-white text-[10px] font-bold px-2 py-1 rounded-bl-lg z-10">NUEVO</div>
-                    <div class="w-12 h-12 bg-sky-500/20 rounded-xl flex items-center justify-center text-sky-500 text-2xl mb-4 group-hover:scale-110 transition">
-                        <i class="fas fa-laptop"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-slate-900 mb-2">Informática Básica</h3>
-                    <p class="text-sm text-slate-600 mb-4 flex-grow">4 módulos: SO, Windows, Ofimática e Internet. Certificado válido para hoja de vida.</p>
-                    <div class="flex items-center justify-between mt-4 pt-4 border-t border-slate-200">
-                        <span class="text-2xl font-bold text-slate-900">$80.000</span>
-                        <a href="servicios/curso-informatica-basica.html" class="text-blue-600 text-sm font-bold hover:text-blue-500 flex items-center">
-                            Iniciar <i class="fas fa-arrow-right ml-2"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- NUEVO DIPLOMADO -->
-                <div class="premium-card rounded-2xl p-6 flex flex-col h-full relative overflow-hidden group bg-gradient-to-br from-white to-red-50 border-red-100 shadow-[0_10px_30px_-15px_rgba(239,68,68,0.3)]">
-                    <div class="absolute top-0 right-0 bg-red-600 text-white text-[10px] font-bold px-3 py-1 rounded-bl-lg z-10 shadow-lg shadow-red-500/50">DIPLOMADO</div>
-                    <div class="w-12 h-12 bg-red-500 rounded-xl flex items-center justify-center text-white text-2xl mb-4 group-hover:scale-110 group-hover:rotate-3 transition shadow-lg shadow-red-500/30">
-                        <i class="fas fa-heartbeat"></i>
-                    </div>
-                    <h3 class="text-xl font-black text-slate-900 mb-2">Diplomado Primeros Auxilios</h3>
-                    <p class="text-sm text-slate-600 mb-4 flex-grow">Estudio completo y evaluación. Certificación de 120 horas exigida en empresas.</p>
-                    <div class="flex items-center justify-between mt-4 pt-4 border-t border-red-100">
-                        <span class="text-2xl font-black text-red-600">$80.000</span>
-                        <a href="servicios/diplomado-primeros-auxilios.html" class="bg-red-500 text-white px-4 py-2 rounded-lg text-sm font-bold hover:bg-red-600 transition shadow-md shadow-red-500/20 flex items-center">
-                            Ver más <i class="fas fa-arrow-right ml-2"></i>
-                        </a>
-                    </div>
-                </div>
-
+                <a class="btn btn-wa" href="https://wa.me/573107941580?text=Hola%2C%20quiero%20certificar%20a%20varios%20trabajadores%20de%20mi%20empresa." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Cotizar para mi empresa</a>
             </div>
         </div>
     </section>
 
-    <section id="beneficios" class="py-16 px-4">
-        <div class="container mx-auto max-w-5xl">
-            <div class="bg-gradient-to-br from-white to-slate-50 rounded-3xl p-8 md:p-12 border border-slate-200 shadow-2xl relative overflow-hidden">
-                <div class="relative z-10 grid md:grid-cols-2 gap-10 items-center">
-                    <div>
-                        <h2 class="text-3xl font-bold text-slate-900 mb-4">¿Por que elegir CertiTec?</h2>
-                        <ul class="space-y-4">
-                            <li class="flex items-start">
-                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
-                                <span class="text-slate-600 text-sm"><strong>Legalidad Garantizada:</strong> Cumplimos con todas las normativas vigentes en Colombia.</span>
-                            </li>
-                            <li class="flex items-start">
-                                <i class="fas fa-bolt text-yellow-500 mt-1 mr-3"></i>
-                                <span class="text-slate-600 text-sm"><strong>Velocidad:</strong> Sin esperas. Estudias, apruebas y recibes tu certificado el mismo día.</span>
-                            </li>
-                            <li class="flex items-start">
-                                <i class="fas fa-mobile-alt text-blue-500 mt-1 mr-3"></i>
-                                <span class="text-slate-600 text-sm"><strong>100% Móvil:</strong> Plataforma diseñada para que uses tu celular sin problemas.</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="text-center">
-                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-md inline-block">
-                            <p class="text-4xl font-black text-slate-900 mb-1">+5.000</p>
-                            <p class="text-sm text-slate-500">Estudiantes Certificados</p>
-                        </div>
-                    </div>
-                </div>
+    <!-- ═════════════ Preguntas ═════════════ -->
+    <section id="preguntas" class="sec how">
+        <div class="wrap">
+            <span class="eyebrow reveal"><i class="fas fa-circle-question"></i> Preguntas frecuentes</span>
+            <h2 class="h2 reveal" style="--d:.06s">Resolvemos tus dudas</h2>
+            <div class="faq">
+                <details class="reveal"><summary>¿Los certificados son válidos?<span class="pm"></span></summary><div class="ans">Sí. Los emite Alianza Capacitarte (NIT 712.121.85-2) como constancia de capacitación, para presentar en tu empresa o adjuntar a tu hoja de vida. El de Manipulación de Alimentos es válido ante la Secretaría de Salud y cumple la Resolución 2674 de 2013.</div></details>
+                <details class="reveal" style="--d:.05s"><summary>¿Cómo lo verifica mi empresa?<span class="pm"></span></summary><div class="ans">Con tu número de documento, en nuestra <a href="verificacion.html">página de verificación</a>. No necesita llamarnos ni registrarse.</div></details>
+                <details class="reveal" style="--d:.1s"><summary>¿Qué pasa si no apruebo el examen?<span class="pm"></span></summary><div class="ans">Nada: no pagas y puedes intentarlo otra vez gratis, las veces que necesites.</div></details>
+                <details class="reveal" style="--d:.15s"><summary>¿Cuándo me llega el certificado?<span class="pm"></span></summary><div class="ans">Te llega al correo que registres, en PDF, apenas se aprueba tu pago. Si pagas por WhatsApp, te lo enviamos cuando recibimos tu comprobante.</div></details>
+                <details class="reveal" style="--d:.2s"><summary>¿Cómo puedo pagar?<span class="pm"></span></summary><div class="ans">En línea con Nequi, PSE, Bancolombia o tarjeta en la página segura de Wompi (de Bancolombia). Si prefieres, también puedes coordinar el pago por WhatsApp.</div></details>
+                <details class="reveal" style="--d:.25s"><summary>¿Tienen vigencia?<span class="pm"></span></summary><div class="ans">El de Manipulación de Alimentos tiene vigencia de 1 año desde que se expide; después debes actualizarlo. En cada curso te indicamos su vigencia antes de pagar.</div></details>
+                <details class="reveal" style="--d:.3s"><summary>¿Necesito computador?<span class="pm"></span></summary><div class="ans">No. Todo el proceso funciona desde el celular: examen, pago y descarga.</div></details>
             </div>
         </div>
     </section>
 
-    <footer class="bg-white py-10 border-t border-slate-200 text-center">
-        <div class="container mx-auto max-w-5xl px-4">
-            <img src="logopagina.png" alt="Logo" class="h-8 mx-auto mb-6 opacity-80" onerror="this.style.display='none'"/>
-            <p class="text-slate-500 text-xs mb-4">
-                © 2024 CertiTec Colombia. <br>
-                Todos los derechos reservados.
-            </p>
-            <div class="flex justify-center gap-4 text-slate-600 text-sm">
-                <a href="#" class="hover:text-slate-900">Términos</a>
-                <a href="#" class="hover:text-slate-900">Privacidad</a>
-                <a href="https://wa.me/573107941580" class="hover:text-slate-900">Soporte</a>
+    <!-- ═════════════ Cierre ═════════════ -->
+    <section class="final">
+        <div class="wrap">
+            <h2 class="h2 reveal">Empieza ahora: <span>el examen es gratis</span></h2>
+            <p class="sec-lead reveal" style="--d:.06s">En unos minutos sabes si apruebas. Si tienes dudas sobre cuál curso necesitas, te ayudamos por WhatsApp.</p>
+            <div class="hero-ctas reveal" style="--d:.12s">
+                <a class="btn btn-primary" href="#cursos">Elegir mi curso <i class="fas fa-arrow-right"></i></a>
+                <a class="btn btn-ghost" href="https://wa.me/573107941580?text=Hola%2C%20quiero%20saber%20qu%C3%A9%20certificado%20necesito." target="_blank" rel="noopener"><i class="fab fa-whatsapp" style="color:var(--wa)"></i> Hablar con un asesor</a>
             </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="wrap foot">
+            <div>
+                <div class="brand"><img src="logof.png" alt="" onerror="this.remove()">CertiTec <span>Colombia</span></div>
+                <p style="margin-top:8px">Certificados emitidos por Alianza Capacitarte · NIT 712.121.85-2<br>© <span id="year">2026</span> CertiTec Colombia. Todos los derechos reservados.</p>
+            </div>
+            <nav aria-label="Pie de página">
+                <a href="#cursos">Cursos</a>
+                <a href="#como-funciona">Cómo funciona</a>
+                <a href="verificacion.html">Verificar certificado</a>
+                <a href="https://wa.me/573107941580" target="_blank" rel="noopener">Soporte</a>
+            </nav>
         </div>
     </footer>
 
-    <a href="https://wa.me/573107941580" target="_blank" class="whatsapp-float">
-        <i class="fab fa-whatsapp text-3xl"></i>
-    </a>
+    <a class="wa-float" href="https://wa.me/573107941580?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20cursos." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><i class="fab fa-whatsapp"></i></a>
 
+    <!-- Detalle de un curso -->
+    <dialog class="sheet" id="sheet" aria-labelledby="s-title">
+        <div class="sheet-scroll" id="sheet-content"></div>
+        <div class="sheet-actions" id="sheet-actions"></div>
+    </dialog>
+
+    <script>
+    (function () {
+        const WA = '573107941580';
+
+        // Áreas de trabajo para filtrar. `tip`: qué le conviene a quien trabaja ahí.
+        const AREAS = [
+            { id: 'todos',     t: 'Todos',              i: 'fa-border-all' },
+            { id: 'alimentos', t: 'Cocina y alimentos', i: 'fa-utensils',   tip: 'Para trabajar con alimentos, el de <b>Manipulación de Alimentos</b> es obligatorio (Resolución 2674 de 2013). Suma <b>Bioseguridad</b> para destacarte.' },
+            { id: 'salud',     t: 'Salud y belleza',    i: 'fa-stethoscope', tip: 'En clínicas, consultorios, peluquerías y spas suman <b>Bioseguridad</b>, <b>Aseo Hospitalario</b> y <b>Primeros Auxilios</b>.' },
+            { id: 'aseo',      t: 'Aseo y limpieza',    i: 'fa-broom',       tip: 'Para empresas de aseo: <b>Servicios de Aseo Generales</b>. Si trabajas en clínicas u hospitales, el de <b>Aseo Hospitalario</b>.' },
+            { id: 'logistica', t: 'Bodega y logística', i: 'fa-boxes-stacked', tip: 'En bodegas y centros de distribución: <b>Auxiliar de Bodega</b>, y <b>Primeros Auxilios</b> si haces parte de la brigada.' },
+            { id: 'oficina',   t: 'Oficina y comercio', i: 'fa-briefcase',   tip: 'Para oficina, ventas y comercio: <b>Atención al Cliente</b> e <b>Informática Básica</b>.' }
+        ];
+
+        // Datos de cada curso, tomados de su página. Al cambiar un precio, cámbialo aquí también.
+        const CURSOS = [
+            {
+                id: 'manipulacion', nombre: 'Manipulación de Alimentos', url: 'servicios/curso-manipulacion-de-alimentos.html',
+                img: 'img/landing/manipulacion.jpg', precio: 25000, areas: ['alimentos'],
+                badge: { t: 'Obligatorio', c: 'red' }, horas: '10 horas',
+                recibe: 'Certificado + carné', validez: '1 año',
+                desc: 'Exigido para trabajar con alimentos. Válido ante la Secretaría de Salud.',
+                para: 'Restaurantes, cocinas, panaderías, cafeterías, tiendas y ventas de comida.',
+                temas: ['Buenas prácticas de manufactura (BPM)', 'Legislación alimentaria en Colombia', 'Factores de contaminación de los alimentos', 'Hábitos e higiene del manipulador', 'Limpieza y desinfección de instalaciones y utensilios', 'Manejo de insumos y residuos'],
+                nota: 'Cumple la Resolución 2674 de 2013. Aval de la Seccional de Salud de Antioquia (CSO-2018).',
+                claves: 'cocina restaurante comida panaderia cafeteria alimentos manipulador bpm carnet salud'
+            },
+            {
+                id: 'bioseguridad', nombre: 'Bioseguridad Aplicada', url: 'servicios/curso-bioseguridad-aplicada.html',
+                img: 'img/landing/bioseguridad.jpg', precio: 34900, areas: ['salud', 'alimentos', 'aseo'],
+                badge: { t: 'Diploma' }, horas: '40 horas', recibe: 'Diploma + certificado',
+                desc: 'Protocolos de seguridad para salud, belleza y estética.',
+                para: 'Clínicas, consultorios, droguerías, peluquerías, spas, centros de estética y personal de aseo.',
+                temas: ['Precauciones universales', 'Elementos de protección personal (EPP)', 'Lavado de manos según la OMS', 'Desinfección y esterilización', 'Manejo de cortopunzantes', 'Clasificación de residuos por colores'],
+                claves: 'salud belleza estetica peluqueria spa clinica hospital enfermeria epp residuos'
+            },
+            {
+                id: 'hospitalario', nombre: 'Aseo Hospitalario', url: 'servicios/curso-limpieza-hospitaria.html',
+                img: 'img/landing/hospitalario.jpg', precio: 50000, areas: ['salud', 'aseo'],
+                recibe: 'Certificado',
+                desc: 'Limpieza y desinfección en áreas clínicas y hospitalarias.',
+                para: 'Personal de aseo en hospitales, clínicas, IPS, laboratorios y consultorios.',
+                temas: ['Diferencia entre limpiar y desinfectar', 'Desinfectantes de uso hospitalario', 'Limpieza rutinaria y terminal', 'Técnica de arrastre', 'Áreas críticas, semicríticas y no críticas', 'Residuos con riesgo biológico'],
+                claves: 'hospital clinica aseo limpieza desinfeccion ips salud servicios generales'
+            },
+            {
+                id: 'aseo', nombre: 'Servicios de Aseo Generales', url: 'servicios/servicios-de-aseo-generales.html',
+                art: 'fa-broom', precio: 35000, areas: ['aseo'],
+                badge: { t: 'Diploma' }, horas: '40 horas', recibe: 'Diploma + certificado',
+                desc: 'Limpieza y desinfección, manejo de químicos y residuos.',
+                para: 'Empresas de aseo, conjuntos residenciales, oficinas, colegios y servicios generales.',
+                temas: ['Limpiar vs. desinfectar', 'Dilución correcta de productos', 'Orden de limpieza de un espacio', 'EPP para productos químicos', 'Hoja de seguridad (FDS)', 'Código de colores de residuos (Res. 2184 de 2019)'],
+                claves: 'aseo limpieza servicios generales conjunto oficina quimicos residuos empleada domestica'
+            },
+            {
+                id: 'bodega', nombre: 'Auxiliar de Bodega y Logística', url: 'servicios/auxiliar-de-bodega.html',
+                img: 'img/landing/bodega.jpg', precio: 49900, areas: ['logistica'],
+                badge: { t: 'Diploma' }, horas: '40 horas', recibe: 'Diploma + certificado',
+                desc: 'Recepción, almacenamiento, inventarios, picking y despacho.',
+                para: 'Bodegas, centros de distribución, supermercados, almacenes y empresas de transporte.',
+                temas: ['Recepción y verificación de mercancía', 'Rotación PEPS (FIFO)', 'Picking y alistamiento', 'Conteos cíclicos de inventario', 'Almacenamiento seguro y en altura', 'Postura correcta y EPP'],
+                claves: 'bodega logistica inventario almacen picking packing despacho montacarga supermercado operario'
+            },
+            {
+                id: 'atencion', nombre: 'Atención al Cliente', url: 'servicios/curso-atencion-al-cliente.html',
+                img: 'img/landing/atencion.jpg', precio: 44900, areas: ['oficina', 'logistica'],
+                badge: { t: 'Diploma' }, horas: '40 horas', recibe: 'Diploma + certificado',
+                desc: 'PQRS, etiqueta telefónica y manejo de clientes difíciles.',
+                para: 'Comercio, call centers, recepción, ventas, bancos y cualquier trabajo de cara al cliente.',
+                temas: ['Qué son las PQRS y cómo se responden', 'Manejo de clientes molestos', 'Empatía y escucha activa', 'Etiqueta telefónica', 'Garantías y devoluciones', 'Mejora a partir de las calificaciones'],
+                claves: 'atencion cliente servicio ventas call center comercio recepcion pqrs vendedor cajero'
+            },
+            {
+                id: 'informatica', nombre: 'Informática Básica', url: 'servicios/curso-informatica-basica.html',
+                img: 'img/landing/informatica.jpg', precio: 80000, areas: ['oficina'],
+                recibe: 'Certificado + carné con QR', validez: '1 año',
+                desc: '4 módulos: sistema operativo, Windows, ofimática e internet.',
+                para: 'Quien busca trabajo de oficina, auxiliar administrativo o necesita respaldar sus conocimientos en computador.',
+                temas: ['Sistema operativo', 'Windows', 'Ofimática', 'Internet'],
+                claves: 'informatica computador sistemas office word excel windows internet oficina administrativo'
+            },
+            {
+                id: 'auxilios', nombre: 'Diplomado en Primeros Auxilios', url: 'servicios/diplomado-primeros-auxilios.html',
+                img: 'img/landing/auxilios.jpg', precio: 80000, areas: ['salud', 'logistica', 'oficina'],
+                badge: { t: 'Diplomado', c: 'dark' }, horas: '120 horas', recibe: 'Diploma',
+                desc: 'Estudio completo y evaluación. Útil para brigadas de emergencia en empresas.',
+                para: 'Brigadistas, cuidadores, docentes, vigilantes y cualquier trabajador que quiera saber actuar en una emergencia.',
+                temas: ['Conceptos básicos y bioseguridad', 'Reanimación cardiopulmonar (RCP)', 'Manejo de hemorragias', 'Quemaduras y atragantamiento (OVACE)', 'Fracturas e inmovilización'],
+                claves: 'primeros auxilios rcp brigada emergencia cuidador enfermeria vigilante sst'
+            }
+        ];
+
+        const $ = id => document.getElementById(id);
+        const precio = v => '$' + v.toLocaleString('es-CO');
+        const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        const waLink = msg => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
+        const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        let area = 'todos';
+        let query = '';
+
+        // ── Chips de áreas ──
+        $('chips').innerHTML = AREAS.map(a => {
+            const n = a.id === 'todos' ? CURSOS.length : CURSOS.filter(c => c.areas.includes(a.id)).length;
+            return `<button type="button" class="fchip" data-area="${a.id}" aria-pressed="${a.id === area}"><i class="fas ${a.i}"></i>${a.t}<span class="n">${n}</span></button>`;
+        }).join('');
+        $('chips').addEventListener('click', e => {
+            const b = e.target.closest('.fchip');
+            if (!b) return;
+            area = b.dataset.area;
+            $('chips').querySelectorAll('.fchip').forEach(x => x.setAttribute('aria-pressed', x === b));
+            b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
+            render();
+        });
+
+        // ── Búsqueda ──
+        let qTimer = null;
+        $('q').addEventListener('input', () => {
+            $('q-clear').hidden = !$('q').value;
+            clearTimeout(qTimer);
+            qTimer = setTimeout(() => { query = norm($('q').value.trim()); render(); }, 140);
+        });
+        $('q-clear').addEventListener('click', () => { $('q').value = ''; $('q-clear').hidden = true; query = ''; render(); $('q').focus(); });
+
+        function coincide(c) {
+            if (area !== 'todos' && !c.areas.includes(area)) return false;
+            if (!query) return true;
+            const texto = norm([c.nombre, c.desc, c.para, c.temas.join(' '), c.claves].join(' '));
+            return query.split(/\s+/).every(w => texto.includes(w));
+        }
+
+        function cardHTML(c, k) {
+            const media = c.img
+                ? `<img src="${c.img}" alt="" width="800" height="500" loading="lazy">`
+                : `<span class="art"><i class="fas ${c.art}"></i></span>`;
+            const meta = [
+                `<span><i class="fas fa-check"></i>${c.recibe}</span>`,
+                c.validez ? `<span><i class="fas fa-check"></i>Vigencia ${c.validez}</span>` : '',
+                `<span><i class="fas fa-check"></i>Examen gratis</span>`
+            ].join('');
+            return `
+                <article class="card pop" style="--d:${(k * 0.06).toFixed(2)}s" tabindex="0" role="button" data-id="${c.id}" aria-label="Ver detalles de ${c.nombre}">
+                    <div class="card-media">
+                        ${c.badge ? `<span class="badge ${c.badge.c || ''}">${c.badge.t}</span>` : ''}
+                        ${media}
+                        ${c.horas ? `<span class="card-hours"><i class="far fa-clock"></i> ${c.horas}</span>` : ''}
+                    </div>
+                    <div class="card-body">
+                        <h3>${c.nombre}</h3>
+                        <p class="desc">${c.desc}</p>
+                        <div class="meta">${meta}</div>
+                        <div class="card-foot">
+                            <span class="price">${precio(c.precio)}<small>Pagas solo si apruebas</small></span>
+                            <span class="go">Ver curso <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </article>`;
+        }
+
+        function render() {
+            const lista = CURSOS.filter(coincide);
+            $('grid').innerHTML = lista.map(cardHTML).join('');
+            $('empty').classList.toggle('show', !lista.length);
+            const a = AREAS.find(x => x.id === area);
+            const tip = a && a.tip && !query ? a.tip : '';
+            if (tip) $('tip-txt').innerHTML = tip;
+            $('tip').classList.toggle('show', !!tip);
+        }
+
+        $('grid').addEventListener('click', e => {
+            const card = e.target.closest('.card');
+            if (card) abrir(card.dataset.id);
+        });
+        $('grid').addEventListener('keydown', e => {
+            if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('card')) { e.preventDefault(); abrir(e.target.dataset.id); }
+        });
+
+        // ── Hoja de detalle ──
+        const sheet = $('sheet');
+        let origenFoco = null;
+
+        function abrir(id) {
+            const c = CURSOS.find(x => x.id === id);
+            if (!c) return;
+            origenFoco = document.activeElement;
+            const facts = [
+                ['Recibes', c.recibe],
+                ['Precio', precio(c.precio)],
+                c.horas ? ['Intensidad', c.horas] : null,
+                c.validez ? ['Vigencia', c.validez] : ['Modalidad', '100% en línea']
+            ].filter(Boolean);
+            $('sheet-content').innerHTML = `
+                <div class="sheet-media">
+                    <span class="sheet-grab" aria-hidden="true"></span>
+                    <button type="button" class="sheet-close" aria-label="Cerrar" data-close><i class="fas fa-xmark"></i></button>
+                    ${c.img ? `<img src="${c.img}" alt="" width="800" height="500">` : `<span class="art"><i class="fas ${c.art}"></i></span>`}
+                </div>
+                <div class="sheet-body">
+                    ${c.badge ? `<span class="badge ${c.badge.c || ''}">${c.badge.t}</span>` : ''}
+                    <h2 id="s-title">${c.nombre}</h2>
+                    <p class="s-lead">${c.desc}</p>
+                    <div class="s-facts">${facts.map((f, k) => `<div class="s-fact" style="--d:${(0.15 + k * 0.06).toFixed(2)}s"><span>${f[0]}</span><b>${f[1]}</b></div>`).join('')}</div>
+                    <p class="s-h">Para quién es</p>
+                    <p class="s-para">${c.para}</p>
+                    <p class="s-h">Qué aprendes</p>
+                    <ul class="s-list">${c.temas.map((t, k) => `<li style="--d:${(0.3 + k * 0.06).toFixed(2)}s"><i class="fas fa-circle-check"></i>${t}</li>`).join('')}</ul>
+                    ${c.nota ? `<p class="s-note"><i class="fas fa-shield-halved"></i><span>${c.nota}</span></p>` : ''}
+                    <p class="s-note" style="background:var(--brand-soft);border-color:var(--brand-line);color:var(--text)"><i class="fas fa-gift" style="color:var(--brand)"></i><span><b style="color:var(--ink)">El examen es gratis.</b> Pagas ${precio(c.precio)} solo si apruebas, y si no, lo intentas otra vez.</span></p>
+                </div>`;
+            $('sheet-actions').innerHTML = `
+                <a class="btn btn-primary" href="${c.url}">Empezar examen gratis <i class="fas fa-arrow-right"></i></a>
+                <a class="link" href="${waLink('Hola, quiero información sobre el curso de ' + c.nombre + '.')}" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Tengo una pregunta sobre este curso</a>`;
+            sheet.showModal();
+            sheet.querySelector('.sheet-scroll').scrollTop = 0;
+            requestAnimationFrame(() => requestAnimationFrame(() => sheet.classList.add('open')));
+            document.documentElement.style.overflow = 'hidden';
+            history.pushState({ curso: id }, '', '#curso-' + id);
+        }
+
+        function cerrar(desdeHistorial) {
+            if (!sheet.open) return;
+            sheet.classList.remove('open');
+            document.documentElement.style.overflow = '';
+            const fin = () => { sheet.close(); if (origenFoco) origenFoco.focus({ preventScroll: true }); };
+            reduceMotion ? fin() : setTimeout(fin, 380);
+            if (!desdeHistorial && history.state && history.state.curso) history.back();
+        }
+
+        sheet.addEventListener('click', e => {
+            if (e.target === sheet || e.target.closest('[data-close]')) cerrar();
+        });
+        sheet.addEventListener('cancel', e => { e.preventDefault(); cerrar(); });
+        // El botón atrás del celular cierra la hoja en vez de salir de la página
+        window.addEventListener('popstate', () => { if (sheet.open) cerrar(true); });
+
+        // ── Aparecer al hacer scroll ──
+        const io = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+            entries.forEach(en => {
+                if (!en.isIntersecting) return;
+                en.target.classList.add('in');
+                if (en.target.dataset.count) contar(en.target);
+                io.unobserve(en.target);
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }) : null;
+        document.querySelectorAll('.reveal, #steps, [data-count]').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+
+        function contar(el) {
+            const fin = +el.dataset.count, pre = el.dataset.prefix || '';
+            if (reduceMotion) return;
+            const t0 = performance.now(), dur = 1400;
+            (function paso(t) {
+                const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+                el.textContent = pre + Math.round(fin * e).toLocaleString('es-CO');
+                if (p < 1) requestAnimationFrame(paso);
+            })(t0);
+        }
+
+        // ── Nombre que se escribe solo en el certificado del inicio ──
+        const NOMBRES = ['Laura Gómez', 'Andrés Rojas', 'Paola Martínez', 'Jhon Ramírez', 'Diana Torres'];
+        const nameEl = $('doc-name-txt');
+        if (reduceMotion) nameEl.textContent = NOMBRES[0];
+        else {
+            let ni = 0, ci = 0, borrando = false;
+            (function teclear() {
+                const n = NOMBRES[ni];
+                ci += borrando ? -1 : 1;
+                nameEl.textContent = n.slice(0, ci);
+                let espera = borrando ? 45 : 95;
+                if (!borrando && ci === n.length) { borrando = true; espera = 2200; }
+                else if (borrando && ci === 0) { borrando = false; ni = (ni + 1) % NOMBRES.length; espera = 400; }
+                setTimeout(teclear, espera);
+            })();
+        }
+
+        $('stat-cursos').textContent = CURSOS.length;
+        $('year').textContent = new Date().getFullYear();
+        render();
+
+        // Enlace directo a un curso: index.html#curso-bodega
+        const m = location.hash.match(/^#curso-(\w+)/);
+        if (m && CURSOS.some(c => c.id === m[1])) { history.replaceState(null, '', location.pathname); abrir(m[1]); }
+    })();
+    </script>
 </body>
 </html>
-
-
