@@ -439,6 +439,9 @@ select.input {
 .pago-wa i { margin-right: 4px; font-size: 18px; color: var(--wa); vertical-align: -1px; }
 /* Prueba de pago por WhatsApp (C.pagoWhatsapp): el botón verde ocupa el lugar de "Ir a pagar" */
 .pago-bajo-precio .btn-wa + .pago-nota { margin-top: 8px; }
+/* Sin "Ir a pagar" al lado: "Total" a la izquierda y el valor a la derecha */
+.solo-precio .barra-label { font-size: 15px; font-weight: 700; color: var(--ink); }
+.solo-precio .barra-total { text-align: right; }
 /* "Ayuda" del encabezado, discreta en el paso de pago */
 .en-pago .support { border-color: transparent; padding: 7px 4px; font-weight: 600; color: #94a3b8; }
 .en-pago .support i { font-size: 13px; color: #94a3b8; }

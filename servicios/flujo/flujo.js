@@ -549,8 +549,9 @@
                     <p class="pago-wompi">Pago seguro con <img src="${WOMPI_LOGO}" alt="Wompi" width="59" height="14" onerror="this.replaceWith('Wompi')"></p>
                     <button class="btn-link pago-wa" onclick="F.confirmar()"><i class="fab fa-whatsapp"></i> Prefiero pagar por WhatsApp</button>
                     <p class="pago-nota"><i class="fas fa-envelope-circle-check"></i><span>Recibes ${C.entrega} en <b>${esc(S.user.email)}</b> a los pocos minutos de aprobado el pago. Tus datos saldrán tal cual los ves arriba.</span></p>` : `
-                    <div class="barra-pagar">
-                        <div class="barra-total"><span>1 producto</span><b>${PRECIO_TXT} <small>COP</small></b></div>
+                    <div class="barra-pagar solo-precio">
+                        <span class="barra-label">Total</span>
+                        <div class="barra-total"><b>${PRECIO_TXT} <small>COP</small></b></div>
                     </div>
                     <button class="btn btn-wa" onclick="F.confirmar()"><i class="fab fa-whatsapp"></i> Confirmar por WhatsApp</button>
                     <p class="pago-nota"><i class="fas fa-envelope-circle-check"></i><span>Se abre WhatsApp con tus datos listos para enviar. Allí te damos las opciones de pago y, con tu comprobante, te enviamos ${C.entrega} a <b>${esc(S.user.email)}</b>. Tus datos saldrán tal cual los ves arriba.</span></p>`}
