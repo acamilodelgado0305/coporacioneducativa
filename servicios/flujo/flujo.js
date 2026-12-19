@@ -23,6 +23,10 @@
  *   - `botonVerde`: los botones principales (Continuar, Intentar de nuevo) van en verde, como "Ir a pagar".
  *   - `faq` (con `nequiUrl`): lista de { q, a } que reemplaza el panel "Cómo sigue" de la
  *     pantalla de pago. `a` admite HTML (enlaces).
+ *   - `pagoWhatsapp`: apaga la pasarela aunque el curso tenga `nequiUrl` (prueba de cierre por
+ *     WhatsApp). Con `botonIrAPagar`, la pantalla de pago queda igual (valor, nota, claves, faq)
+ *     pero el botón es "Confirmar por WhatsApp" y no hay "Ir a pagar" ni "Pago seguro con Wompi".
+ *     Para volver a la pasarela basta con quitar la opción.
  *
  * Venta cruzada: en la pantalla final ("listo") se muestran otros cursos del catálogo
  * (flujo/catalogo.js, cargado antes de este archivo). El enlace lleva `?origen=<slug>`:
@@ -56,8 +60,10 @@
     // Se carga sin referrer: con el de la página Google a veces lo bloquea (429).
     const NEQUI_LOGO = 'https://yt3.googleusercontent.com/tBl_djxQMQ-IAxboBoNRIeKJ9hDXG8fC-M2ZEWHWCykr-P0umEveM3dbGi4Di04EHFRn7aB7=s900-c-k-c0x00ffffff-no-rj';
     const WOMPI_LOGO = 'https://public-assets.wompi.com/brand_wompi/logos/logo-primary.svg';
+    // Link de la pasarela; vacío si no hay o si el curso está en la prueba de pago por WhatsApp
+    const PAGO_URL = C.pagoWhatsapp ? '' : (C.nequiUrl || '');
     // Botón azul "Pagar" (Nequi, PSE o tarjeta en Wompi) en lugar de la tarjeta de Nequi
-    const EN_LINEA = !!(C.nequiUrl && C.pagoEnLinea);
+    const EN_LINEA = !!(PAGO_URL && C.pagoEnLinea);
     // Medios que acepta el comercio en Wompi: Nequi, PSE, Transferencia Bancolombia y tarjetas
     const LOGOS_PAGO = `
                     <span class="pay-logos" role="img" aria-label="Nequi, PSE, Bancolombia, Visa y Mastercard">
@@ -77,7 +83,7 @@
     // Paso de la barra de progreso y a dónde lleva "Atrás"
     const PASO  = { inicio: 0, examen: 1, fallo: 1, datos: 2, pedido: 3, listo: 4 };
     const ATRAS = { pedido: 'datos' };
-    const NOMBRE_PASO = ['', 'Examen', 'Tus datos', C.nequiUrl ? 'Pago' : 'Confirmar', 'Listo'];
+    const NOMBRE_PASO = ['', 'Examen', 'Tus datos', PAGO_URL ? 'Pago' : 'Confirmar', 'Listo'];
 
     // Etiquetas cortas: el tipo de documento va en la misma fila del número
     const DOCS = {
@@ -118,7 +124,7 @@
         // Pedidos confirmados antes de que existiera el pago con Nequi
         if (s.pedido && !s.metodo) s.metodo = 'WhatsApp';
         // Pantallas de pago de versiones anteriores (PSE, transferencia, comprobante)
-        if (s.screen === 'comprobante' && C.nequiUrl && s.metodo === 'Nequi') s.screen = 'listo';
+        if (s.screen === 'comprobante' && PAGO_URL && s.metodo === 'Nequi') s.screen = 'listo';
         if (s.screen === 'pago' || s.screen === 'transferencia' || s.screen === 'comprobante') s.screen = 'pedido';
         if (!(s.screen in PASO)) s.screen = 'inicio';
         llegaRecomendado(s, !saved);
@@ -359,6 +365,19 @@
                 <button class="btn-link" onclick="F.confirmar()">Prefiero pagar por WhatsApp</button>`;
     }
 
+    // Pasos del pedido cuando el pago se coordina por WhatsApp
+    function comoSigueWhatsApp() {
+        return `
+                <div class="how">
+                    <p class="how-title">Cómo sigue</p>
+                    <ol>
+                        <li><span class="how-n">1</span><div><b>Confirma tu pedido</b><span>Se abre WhatsApp con tus datos listos para enviar</span></div></li>
+                        <li><span class="how-n">2</span><div><b>Realiza el pago</b><span>Por el chat te damos las opciones de pago</span></div></li>
+                        <li><span class="how-n">3</span><div><b>Envía tu comprobante</b><span>Y te llega ${C.entrega} en PDF a tu correo</span></div></li>
+                    </ol>
+                </div>`;
+    }
+
     // "Otros diplomados que te pueden interesar" (pantalla final)
     function recomendados() {
         if (!window.certitecRecomendados) return '';
@@ -393,7 +412,7 @@
                     <p class="how-title">Así de fácil</p>
                     <ol>
                         <li><span class="how-n">1</span><div><b>Presenta el examen gratis</b><span>${TOTAL} preguntas · ${C.minutos} minutos · sin registrarte</span></div></li>
-                        <li><span class="how-n">2</span><div><b>Pagas solo si apruebas</b><span>${PRECIO_TXT} · ${EN_LINEA ? 'pagas en línea con Nequi, PSE o tarjeta' : C.nequiUrl ? 'pagas con Nequi en línea' : 'coordinamos el pago por WhatsApp'}</span></div></li>
+                        <li><span class="how-n">2</span><div><b>Pagas solo si apruebas</b><span>${PRECIO_TXT} · ${EN_LINEA ? 'pagas en línea con Nequi, PSE o tarjeta' : PAGO_URL ? 'pagas con Nequi en línea' : 'coordinamos el pago por WhatsApp'}</span></div></li>
                         <li><span class="how-n">3</span><div><b>Recibe ${C.entrega}</b><span>En PDF, en tu correo el mismo día</span></div></li>
                     </ol>
                 </div>
@@ -520,16 +539,21 @@
                     </div>
                     ${C.botonIrAPagar ? '' : `<div class="row total"><span>Total</span><span class="price">${PRECIO_TXT} <small>COP</small></span></div>`}
                 </div>
-                ${C.nequiUrl ? `
+                ${PAGO_URL || C.botonIrAPagar ? `
                 ${C.botonIrAPagar ? `
-                <div class="pago-bajo-precio">
+                <div class="pago-bajo-precio">${PAGO_URL ? `
                     <div class="barra-pagar">
                         <div class="barra-total"><span>1 producto</span><b>${PRECIO_TXT} <small>COP</small></b></div>
                         <button class="btn-ir-pagar" onclick="F.pagarNequi()">Ir a pagar</button>
                     </div>
                     <p class="pago-wompi">Pago seguro con <img src="${WOMPI_LOGO}" alt="Wompi" width="59" height="14" onerror="this.replaceWith('Wompi')"></p>
                     <button class="btn-link pago-wa" onclick="F.confirmar()"><i class="fab fa-whatsapp"></i> Prefiero pagar por WhatsApp</button>
-                    <p class="pago-nota"><i class="fas fa-envelope-circle-check"></i><span>Recibes ${C.entrega} en <b>${esc(S.user.email)}</b> a los pocos minutos de aprobado el pago. Tus datos saldrán tal cual los ves arriba.</span></p>
+                    <p class="pago-nota"><i class="fas fa-envelope-circle-check"></i><span>Recibes ${C.entrega} en <b>${esc(S.user.email)}</b> a los pocos minutos de aprobado el pago. Tus datos saldrán tal cual los ves arriba.</span></p>` : `
+                    <div class="barra-pagar">
+                        <div class="barra-total"><span>1 producto</span><b>${PRECIO_TXT} <small>COP</small></b></div>
+                    </div>
+                    <button class="btn btn-wa" onclick="F.confirmar()"><i class="fab fa-whatsapp"></i> Confirmar por WhatsApp</button>
+                    <p class="pago-nota"><i class="fas fa-envelope-circle-check"></i><span>Se abre WhatsApp con tus datos listos para enviar. Allí te damos las opciones de pago y, con tu comprobante, te enviamos ${C.entrega} a <b>${esc(S.user.email)}</b>. Tus datos saldrán tal cual los ves arriba.</span></p>`}
                 </div>
                 ${C.claves ? `
                 <ul class="claves">${C.claves.map(k => `
@@ -540,34 +564,29 @@
                     <p class="how-title">Preguntas frecuentes</p>
                     ${C.faq.map(f => `
                     <details><summary>${f.q}</summary><p>${f.a}</p></details>`).join('')}
-                </div>` : `
+                </div>` : PAGO_URL ? `
                 <div class="how">
                     <p class="how-title">Cómo sigue</p>
                     <ol>
                         <li><span class="how-n">1</span><div><b>${EN_LINEA ? 'Paga en línea' : 'Paga con Nequi'}</b><span>${EN_LINEA ? 'Con Nequi, PSE o tarjeta en la página segura de Wompi' : 'Se abre la página de pago segura de Wompi'}</span></div></li>
                         <li><span class="how-n">2</span><div><b>Recibe ${C.entrega}</b><span>En PDF, en tu correo, apenas se apruebe tu pago</span></div></li>
                     </ol>
-                </div>`}
-                ${C.valorEnLink ? '' : `
+                </div>` : comoSigueWhatsApp()}
+                ${C.valorEnLink || !PAGO_URL ? '' : `
                 <p class="note"><i class="fas fa-circle-info"></i><span>Al tocar el botón copiamos el valor <b>${PRECIO_TXT}</b>: pégalo en «¿Cuánto vas a pagar?» y elige ${EN_LINEA ? 'cómo quieres pagar' : '<b>Nequi</b>'}.</span></p>`}
                 <button class="btn-link reset-link" onclick="F.reset()">Iniciar un nuevo proceso</button>
             </section>
             ${C.botonIrAPagar ? '' : `<div class="actions">${botonesPago()}</div>`}` : `
-                <div class="how">
-                    <p class="how-title">Cómo sigue</p>
-                    <ol>
-                        <li><span class="how-n">1</span><div><b>Confirma tu pedido</b><span>Se abre WhatsApp con tus datos listos para enviar</span></div></li>
-                        <li><span class="how-n">2</span><div><b>Realiza el pago</b><span>Por el chat te damos las opciones de pago</span></div></li>
-                        <li><span class="how-n">3</span><div><b>Envía tu comprobante</b><span>Y te llega ${C.entrega} en PDF a tu correo</span></div></li>
-                    </ol>
-                </div>
+                ${comoSigueWhatsApp()}
             </section>
             <div class="actions">
                 <button class="btn btn-wa" onclick="F.confirmar()"><i class="fab fa-whatsapp"></i> Confirmar pedido</button>
                 <button class="btn-link" onclick="F.reset()">Iniciar un nuevo proceso</button>
             </div>`}`,
 
-        listo: () => S.metodo === 'Nequi' ? `
+        // Con la pasarela apagada (`pagoWhatsapp`), quien había empezado a pagar en Wompi
+        // ve la pantalla de WhatsApp
+        listo: () => S.metodo === 'Nequi' && PAGO_URL ? `
             <section class="screen center">
                 <div class="result-icon ok"><i class="fas fa-check"></i></div>
                 <h1 class="h2">¡Ya casi, ${esc(firstName())}!</h1>
@@ -617,7 +636,7 @@
         }
 
         // En el paso de pago "Ayuda" va discreta (flujo.css: .en-pago .support)
-        document.body.classList.toggle('en-pago', S.screen === 'pedido' && !!(C.botonIrAPagar && C.nequiUrl));
+        document.body.classList.toggle('en-pago', S.screen === 'pedido' && !!C.botonIrAPagar);
         $('main').innerHTML = VIEWS[S.screen]();
         if (S.screen === 'datos') setupDocInput();
         window.scrollTo(0, 0);
@@ -856,14 +875,15 @@
         go('listo');
         // Wompi en otra pestaña: esta queda en "listo" por si necesita abrir el pago otra vez.
         // Si el navegador bloquea la pestaña, abrimos Wompi aquí mismo (el estado ya quedó guardado).
-        const win = window.open(C.nequiUrl, '_blank');
-        if (!win) window.location.href = C.nequiUrl;
+        const win = window.open(PAGO_URL, '_blank');
+        if (!win) window.location.href = PAGO_URL;
     }
 
     let waPendiente = null;   // apertura de WhatsApp que espera al CRM
 
     function confirmar() {
-        if (S.metodo !== 'WhatsApp') trackEvent('pedido_confirmado', { canal: 'WhatsApp' });
+        // `boton` separa la prueba de cierre por WhatsApp del enlace "Prefiero pagar por WhatsApp"
+        if (S.metodo !== 'WhatsApp') trackEvent('pedido_confirmado', { canal: 'WhatsApp', boton: C.botonIrAPagar && !PAGO_URL ? 'Confirmar por WhatsApp' : 'Prefiero pagar por WhatsApp' });
         iniciarPedido('WhatsApp');
         go('listo');
         const lead = createCrmLead();   // reintento si falló al enviar los datos

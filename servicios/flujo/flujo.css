@@ -437,6 +437,8 @@ select.input {
 /* "Prefiero pagar por WhatsApp", junto al pago en línea */
 .pago-wa { justify-self: center; margin-bottom: 6px; }
 .pago-wa i { margin-right: 4px; font-size: 18px; color: var(--wa); vertical-align: -1px; }
+/* Prueba de pago por WhatsApp (C.pagoWhatsapp): el botón verde ocupa el lugar de "Ir a pagar" */
+.pago-bajo-precio .btn-wa + .pago-nota { margin-top: 8px; }
 /* "Ayuda" del encabezado, discreta en el paso de pago */
 .en-pago .support { border-color: transparent; padding: 7px 4px; font-weight: 600; color: #94a3b8; }
 .en-pago .support i { font-size: 13px; color: #94a3b8; }

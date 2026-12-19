@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-    <link rel="stylesheet" href="flujo/flujo.css?v=16" />
+    <link rel="stylesheet" href="flujo/flujo.css?v=17" />
 </head>
 <body>
     <div class="app">
@@ -83,6 +83,9 @@
             // Link de pago Wompi con el valor ya puesto (valorEnLink: no se copia ni se avisa).
             nequiUrl: 'https://checkout.wompi.co/l/Nsf0zx',
             valorEnLink: true,
+            // Prueba (dic 2026): pasarela apagada, el pago se confirma por WhatsApp.
+            // Para volver a Wompi, quitar esta línea.
+            pagoWhatsapp: true,
             // Algunas preguntas traen un `svg` ilustrativo. Los gráficos comparativos son
             // neutros a propósito (los mismos grises en las dos opciones) para que la
             // respuesta se deduzca del conocimiento y no del color del dibujo.
@@ -245,6 +248,6 @@
         };
     </script>
     <script src="flujo/catalogo.js?v=1"></script>
-    <script src="flujo/flujo.js?v=21"></script>
+    <script src="flujo/flujo.js?v=22"></script>
 </body>
 </html>

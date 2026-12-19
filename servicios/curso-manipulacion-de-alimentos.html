@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-    <link rel="stylesheet" href="flujo/flujo.css?v=16" />
+    <link rel="stylesheet" href="flujo/flujo.css?v=17" />
 </head>
 <body>
     <div class="app">
@@ -84,6 +84,9 @@
             // Link de pago Wompi con el valor ya puesto (valorEnLink: no se copia ni se avisa).
             nequiUrl: 'https://checkout.nequi.wompi.co/l/8c4kg6',
             valorEnLink: true,
+            // Prueba (dic 2026): pasarela apagada, el pago se confirma por WhatsApp.
+            // Para volver a Wompi, quitar esta línea.
+            pagoWhatsapp: true,
             preguntas: [
                 { q: '¿Cuál es la norma principal que regula la manipulación de alimentos en Colombia?', options: ['Resolución 2674 de 2013', 'Código de Policía', 'Ley 100'], a: 0 },
                 { q: 'La contaminación cruzada ocurre cuando:', options: ['Se lavan bien los alimentos', 'Se mezclan alimentos crudos con cocidos', 'Se congela la carne'], a: 1 },
@@ -99,6 +102,6 @@
         };
     </script>
     <script src="flujo/catalogo.js?v=1"></script>
-    <script src="flujo/flujo.js?v=21"></script>
+    <script src="flujo/flujo.js?v=22"></script>
 </body>
 </html>
