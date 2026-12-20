@@ -396,6 +396,9 @@
         @keyframes liIn { to { opacity: 1; transform: none; } }
         .s-note { display: flex; gap: 10px; margin-top: 18px; padding: 12px 14px; border-radius: 12px; background: var(--ok-bg); border: 1px solid var(--ok-line); font-size: 13.5px; line-height: 1.5; color: #166534; }
         .s-note i { margin-top: 3px; }
+        /* Aclara qué son las horas (c.horasNota), pegado a la ficha de intensidad */
+        .s-horas { display: flex; gap: 8px; margin-top: 10px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+        .s-horas i { margin-top: 3px; color: var(--brand); }
         .sheet-actions { display: grid; gap: 8px; padding: 14px 20px calc(16px + env(safe-area-inset-bottom)); border-top: 1px solid #eef2f7; background: #fff; }
         .sheet-actions .row { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
         .sheet-actions .btn { flex: 1; }
@@ -693,6 +696,8 @@
                 id: 'bodega', nombre: 'Auxiliar de Bodega y Logística', url: 'servicios/auxiliar-de-bodega.html',
                 img: 'img/landing/bodega.jpg', precio: 49900, areas: ['logistica'],
                 badge: { t: 'Diploma' }, horas: '40 horas', recibe: 'Diploma + certificado',
+                // Hay quien entiende que el curso dura 40 horas
+                horasNota: 'Las 40 horas son la intensidad que figura en tu diploma, no lo que dura el trámite: presentas el examen en unos minutos y lo recibes hoy mismo.',
                 desc: 'Recepción, almacenamiento, inventarios, picking y despacho.',
                 para: 'Bodegas, centros de distribución, supermercados, almacenes y empresas de transporte.',
                 temas: ['Recepción y verificación de mercancía', 'Rotación PEPS (FIFO)', 'Picking y alistamiento', 'Conteos cíclicos de inventario', 'Almacenamiento seguro y en altura', 'Postura correcta y EPP'],
@@ -780,7 +785,7 @@
                     <div class="card-media">
                         ${c.badge ? `<span class="badge ${c.badge.c || ''}">${c.badge.t}</span>` : ''}
                         ${media}
-                        ${c.horas ? `<span class="card-hours"><i class="far fa-clock"></i> ${c.horas}</span>` : ''}
+                        ${c.horas ? `<span class="card-hours"><i class="${c.horasNota ? 'fas fa-award' : 'far fa-clock'}"></i> ${c.horas}${c.horasNota ? ' certificadas' : ''}</span>` : ''}
                     </div>
                     <div class="card-body">
                         <h3>${c.nombre}</h3>
@@ -837,6 +842,7 @@
                     <h2 id="s-title">${c.nombre}</h2>
                     <p class="s-lead">${c.desc}</p>
                     <div class="s-facts">${facts.map((f, k) => `<div class="s-fact" style="--d:${(0.15 + k * 0.06).toFixed(2)}s"><span>${f[0]}</span><b>${f[1]}</b></div>`).join('')}</div>
+                    ${c.horasNota ? `<p class="s-horas"><i class="fas fa-circle-info"></i><span>${c.horasNota}</span></p>` : ''}
                     <p class="s-h">Para quién es</p>
                     <p class="s-para">${c.para}</p>
                     <p class="s-h">Qué aprendes</p>
