@@ -330,8 +330,41 @@ main { flex: 1; display: flex; flex-direction: column; }
 @keyframes fxDrip  { 0% { opacity: 0; transform: translateY(-4px); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(12px); } }
 @keyframes fxBob   { 50% { transform: translateY(-1.5px); } }
 
+/* ── Examen educativo (C.examenEducativo): sobrio, sin rojo y con el porqué ── */
+.q-tema { flex-shrink: 0; max-width: 55%; font-size: 12px; font-weight: 600; color: var(--muted); text-align: right; line-height: 1.3; }
+.q-bar { height: 4px; margin-top: 10px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+.q-bar i { display: block; height: 100%; background: #1d3f7a; border-radius: 99px; transition: width .45s ease; }
+.examen-educativo .q-count { color: var(--muted); font-weight: 700; letter-spacing: .04em; }
+.examen-educativo .q-title { font-size: 19px; font-weight: 700; line-height: 1.4; margin-top: 18px; color: var(--ink); }
+.examen-educativo .options { gap: 10px; margin-top: 20px; }
+.examen-educativo .opt { min-height: 54px; gap: 12px; padding: 12px 14px; border-width: 1.5px; border-radius: 12px; font-size: 15.5px; font-weight: 500; }
+.examen-educativo .opt, .examen-educativo .opt.ok { animation: none; }
+.examen-educativo .opt-key { width: 26px; height: 26px; border-width: 1.5px; font-size: 12px; font-weight: 700; }
+.opt.mia { border-color: #cbd5e1; background: #f8fafc; color: var(--muted); }
+.opt.off { color: #94a3b8; }
+.opt.off .opt-key { color: #94a3b8; border-color: #e2e8f0; }
+.opt-tag { margin-left: auto; padding-left: 8px; flex-shrink: 0; font-size: 12px; font-weight: 700; color: var(--muted); }
+.opt.ok .opt-tag { color: #15803d; }
+.q-por {
+    margin-top: 14px; padding: 12px 14px;
+    border: 1px solid var(--brand-line); border-radius: 12px; background: var(--brand-soft);
+    font-size: 14px; line-height: 1.5; color: var(--text);
+    scroll-margin-bottom: 110px;
+    animation: fxFade .3s ease both;
+}
+.q-por-t { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; font-size: 13px; font-weight: 800; color: #1d3f7a; }
+.btn-navy { background: #1d3f7a; color: #fff; }
+.btn-navy:hover { filter: brightness(1.15); }
+/* Resultado y "Casi lo logras": aciertos por tema */
+.result-icon.edu { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-line); }
+.temas { list-style: none; margin: 18px 0 14px; border: 1px solid var(--line); border-radius: 14px; text-align: left; overflow: hidden; }
+.temas li { display: flex; justify-content: space-between; gap: 12px; padding: 11px 14px; font-size: 14.5px; color: var(--text); }
+.temas li + li { border-top: 1px solid var(--line); }
+.temas b { flex-shrink: 0; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.temas b.ok { color: #15803d; }
+
 @media (prefers-reduced-motion: reduce) {
-    .q-figure, .q-figure *, .opt, .q-feedback, .q-streak, .q-dots i, .badge-rec { animation: none !important; }
+    .q-figure, .q-figure *, .opt, .q-feedback, .q-por, .q-streak, .q-dots i, .badge-rec { animation: none !important; }
 }
 
 /* ── Resultados ── */

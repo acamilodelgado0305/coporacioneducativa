@@ -32,6 +32,12 @@
  *     la marca "VISTA PREVIA" y "Se desbloquea con tu pago". En el pago va además "Aprobaste
  *     con X de Y" y el título `certListo`. Textos: `certTipo` (p. ej. 'Diploma'), `certTexto`
  *     (lo que certifica). No lleva logo ni nombre de la entidad emisora.
+ *   - `examenEducativo`: examen sobrio, como una evaluación de capacitación. Una sola barra con
+ *     "Pregunta X de N" y el `tema` de la pregunta (sin la barra de pasos, los puntos de colores
+ *     ni la racha); al responder no hay rojo: la correcta va en verde, la suya en gris ("Tu
+ *     respuesta") y debajo el recuadro "Por qué" con `por` de cada pregunta. Siempre con botón
+ *     para avanzar. Al aprobar sale la pantalla "resultado" (aciertos por tema, `resultadoTexto`
+ *     y el botón `botonResultado`) antes de los datos; si no aprueba, ve también sus aciertos por tema.
  *
  * Venta cruzada: en la pantalla final ("listo") se muestran otros cursos del catálogo
  * (flujo/catalogo.js, cargado antes de este archivo). El enlace lleva `?origen=<slug>`:
@@ -85,8 +91,13 @@
                     <span class="pay-secure"><i class="fas fa-shield-halved"></i> Pago seguro con Wompi, de Bancolombia</span>
                 </div>`;
 
+    // Examen sobrio con el porqué de cada respuesta y pantalla de resultado
+    const EDU = !!C.examenEducativo;
+    // Sin el botón, el "Por qué" no alcanzaría a leerse
+    const CONTINUAR = !!(C.botonContinuar || EDU);
+
     // Paso de la barra de progreso y a dónde lleva "Atrás"
-    const PASO  = { inicio: 0, examen: 1, fallo: 1, datos: 2, pedido: 3, listo: 4 };
+    const PASO  = { inicio: 0, examen: 1, fallo: 1, resultado: 1, datos: 2, pedido: 3, listo: 4 };
     const ATRAS = { pedido: 'datos' };
     const NOMBRE_PASO = ['', 'Examen', 'Tus datos', PAGO_URL ? 'Pago' : 'Confirmar', 'Listo'];
 
@@ -131,6 +142,7 @@
         // Pantallas de pago de versiones anteriores (PSE, transferencia, comprobante)
         if (s.screen === 'comprobante' && PAGO_URL && s.metodo === 'Nequi') s.screen = 'listo';
         if (s.screen === 'pago' || s.screen === 'transferencia' || s.screen === 'comprobante') s.screen = 'pedido';
+        if (s.screen === 'resultado' && !EDU) s.screen = 'datos';
         if (!(s.screen in PASO)) s.screen = 'inicio';
         llegaRecomendado(s, !saved);
         return s;
@@ -406,6 +418,24 @@
                 </div>`;
     }
 
+    // Aciertos por tema (`tema` de cada pregunta), en el orden en que aparecen
+    function porTema() {
+        const res = S.quiz.res || [];
+        const temas = [];
+        C.preguntas.forEach((q, k) => {
+            if (!q.tema) return;
+            let t = temas.find(x => x.tema === q.tema);
+            if (!t) temas.push(t = { tema: q.tema, ok: 0, total: 0 });
+            t.total++;
+            if (res[k]) t.ok++;
+        });
+        if (!temas.length) return '';
+        return `
+                <ul class="temas">${temas.map(t => `
+                    <li><span>${t.tema}</span><b class="${t.ok === t.total ? 'ok' : ''}">${t.ok} de ${t.total}</b></li>`).join('')}
+                </ul>`;
+    }
+
     // "Otros diplomados que te pueden interesar" (pantalla final)
     function recomendados() {
         if (!window.certitecRecomendados) return '';
@@ -457,31 +487,51 @@
             for (let k = res.length - 1; k >= 0 && res[k]; k--) racha++;
             return `
             <section class="screen">
+                ${EDU ? `
+                <div class="q-head">
+                    <p class="q-count">Pregunta ${S.quiz.idx + 1} de ${TOTAL}</p>
+                    ${q.tema ? `<span class="q-tema">${q.tema}</span>` : ''}
+                </div>
+                <div class="q-bar" aria-hidden="true"><i id="q-bar" style="width:${Math.max(S.quiz.idx / TOTAL * 100, 3)}%"></i></div>` : `
                 <div class="q-head">
                     <p class="q-count">Pregunta ${S.quiz.idx + 1} de ${TOTAL}</p>
                     ${racha >= 2 ? `<span class="q-streak"><i class="fas fa-fire"></i> ${racha} seguidas</span>` : ''}
                 </div>
                 <div class="q-dots" aria-hidden="true">${C.preguntas.map((_, k) =>
-                    `<i class="${k < res.length ? (res[k] ? 'ok' : 'bad') : k === S.quiz.idx ? 'now' : ''}"></i>`).join('')}</div>
+                    `<i class="${k < res.length ? (res[k] ? 'ok' : 'bad') : k === S.quiz.idx ? 'now' : ''}"></i>`).join('')}</div>`}
                 <h2 class="q-title">${q.q}</h2>
                 ${q.svg ? `<div class="q-figure">${q.svg}</div>` : ''}
                 <div class="options" id="options">
                     ${q.options.map((o, i) => `
                         <button class="opt" onclick="F.answer(${i})"><span class="opt-key">${String.fromCharCode(65 + i)}</span><span>${o}</span></button>`).join('')}
                 </div>
-                <p id="q-feedback" class="q-feedback" hidden></p>
+                <div id="q-feedback" class="q-feedback" role="status" hidden></div>
             </section>
-            ${C.botonContinuar ? `
+            ${CONTINUAR ? `
             <div class="actions" id="q-next" hidden>
-                <button class="btn btn-primary" onclick="F.continuar()">${S.quiz.idx + 1 < TOTAL ? 'Continuar' : 'Ver resultado'} <i class="fas fa-arrow-right"></i></button>
+                <button class="btn ${EDU ? 'btn-navy' : 'btn-primary'}" onclick="F.continuar()">${S.quiz.idx + 1 < TOTAL ? (EDU ? 'Siguiente pregunta' : 'Continuar') : 'Ver resultado'} <i class="fas fa-arrow-right"></i></button>
             </div>` : ''}`;
         },
+
+        // Solo con `examenEducativo`: el logro antes de pedir los datos
+        resultado: () => `
+            <section class="screen center">
+                <div class="result-icon edu"><i class="fas fa-award"></i></div>
+                <h1 class="h2">Aprobaste la evaluación</h1>
+                <p class="lead">${S.quiz.score} de ${TOTAL} respuestas correctas</p>
+                ${porTema()}
+                <p class="sub">${C.resultadoTexto || 'Solo falta registrar tus datos para emitir ' + C.entrega + '.'}</p>
+            </section>
+            <div class="actions">
+                <button class="btn btn-primary" onclick="F.emitir()">${C.botonResultado || 'Continuar'} <i class="fas fa-arrow-right"></i></button>
+            </div>`,
 
         fallo: () => `
             <section class="screen center">
                 <div class="result-icon warn"><i class="fas fa-rotate-right"></i></div>
                 <h1 class="h2">¡Casi lo logras!</h1>
                 <p class="lead">Obtuviste <b>${S.quiz.score} de ${TOTAL}</b>. Necesitas ${MIN_OK} para aprobar. Puedes intentarlo otra vez, es gratis.</p>
+                ${EDU ? porTema() : ''}
             </section>
             <div class="actions">
                 <button class="btn btn-primary" onclick="F.retry()"><i class="fas fa-rotate-right"></i> Intentar de nuevo</button>
@@ -663,7 +713,8 @@
 
         const paso = PASO[S.screen];
         const bar = $('progress');
-        bar.hidden = paso === 0;
+        // En el examen educativo la única barra es la de las preguntas
+        bar.hidden = paso === 0 || (EDU && paso === 1);
         if (paso) {
             let pct = (paso - 1) / 4 * 100;
             if (S.screen === 'examen') pct += (S.quiz.idx / TOTAL) * 25;
@@ -695,14 +746,27 @@
         buttons.forEach(b => { b.disabled = true; });
 
         const correct = i === q.a;
-        buttons[q.a].classList.add('ok');
-        if (!correct) buttons[i].classList.add('bad');
-
         const fb = $('q-feedback');
-        fb.className = 'q-feedback ' + (correct ? 'ok' : 'bad');
-        fb.innerHTML = correct
-            ? '<i class="fas fa-circle-check"></i> ¡Correcto!'
-            : '<i class="fas fa-circle-info"></i> La respuesta correcta está marcada en verde';
+        buttons[q.a].classList.add('ok');
+        if (EDU) {
+            // Sin rojo: la correcta en verde, la suya en gris y el porqué debajo
+            buttons.forEach((b, k) => { if (k !== q.a && k !== i) b.classList.add('off'); });
+            buttons[q.a].insertAdjacentHTML('beforeend', '<span class="opt-tag">Correcta</span>');
+            if (!correct) {
+                buttons[i].classList.add('mia');
+                buttons[i].insertAdjacentHTML('beforeend', '<span class="opt-tag">Tu respuesta</span>');
+            }
+            fb.className = 'q-por';
+            fb.innerHTML = q.por
+                ? `<p class="q-por-t"><i class="fas fa-book-open"></i> Por qué</p><p>${q.por}</p>`
+                : `<p>${correct ? '¡Correcto!' : 'La respuesta correcta es la ' + String.fromCharCode(65 + q.a) + '.'}</p>`;
+        } else {
+            if (!correct) buttons[i].classList.add('bad');
+            fb.className = 'q-feedback ' + (correct ? 'ok' : 'bad');
+            fb.innerHTML = correct
+                ? '<i class="fas fa-circle-check"></i> ¡Correcto!'
+                : '<i class="fas fa-circle-info"></i> La respuesta correcta está marcada en verde';
+        }
         fb.hidden = false;
 
         trackEvent('quiz_answer', { pregunta: S.quiz.idx + 1, result: correct ? 'ok' : 'fail' });
@@ -713,9 +777,16 @@
         S.quiz.idx++;
         const dot = document.querySelectorAll('.q-dots i')[S.quiz.idx - 1];
         if (dot) dot.className = correct ? 'ok' : 'bad';
+        const qbar = $('q-bar');
+        if (qbar) qbar.style.width = (S.quiz.idx / TOTAL * 100) + '%';
         save();
-        if (C.botonContinuar) {
+        if (CONTINUAR) {
             $('q-next').hidden = false;
+            // Que el "Por qué" no quede tapado por el botón fijo de abajo
+            if (EDU) requestAnimationFrame(() => fb.scrollIntoView({
+                block: 'nearest',
+                behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+            }));
             return;
         }
         answerTimer = setTimeout(continuar, correct ? 800 : 1700);
@@ -736,7 +807,7 @@
                 content_type: 'product',
                 value: C.precio, currency: 'COP'
             }, { eventID: getLeadEventId() });
-            go('datos');
+            go(EDU ? 'resultado' : 'datos');
         } else {
             trackEvent('quiz_failed', { score: S.quiz.score + '/' + TOTAL });
             go('fallo');
@@ -746,6 +817,11 @@
     function retry() {
         S.quiz = { idx: 0, score: 0, res: [] };
         go('examen');
+    }
+
+    // Pantalla "resultado" → formulario de datos
+    function emitir() {
+        go('datos');
     }
 
     // ════════════════ Datos ════════════════
@@ -951,7 +1027,7 @@
 
     // ════════════════ API para los botones ════════════════
     window.F = {
-        startExam, answer, continuar, retry,
+        startExam, answer, continuar, retry, emitir,
         onName, onDoc, onDocType,
         checkEmail, onEmailInput, applyEmail, onPhone, submitDatos,
         pagarNequi, confirmar, abrirWhatsApp, back, reset
@@ -959,6 +1035,7 @@
 
     document.addEventListener('DOMContentLoaded', () => {
         document.body.classList.toggle('boton-verde', !!C.botonVerde);
+        document.body.classList.toggle('examen-educativo', EDU);
         // Si la página abre en una pantalla con "Atrás" (p. ej. al volver otro día), se
         // recrea debajo la entrada del paso anterior: si no, "Atrás"/"Cambiar" hacían
         // history.back() y sacaban al usuario de la página.

@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-    <link rel="stylesheet" href="flujo/flujo.css?v=19" />
+    <link rel="stylesheet" href="flujo/flujo.css?v=20" />
 </head>
 <body>
     <div class="app">
@@ -65,11 +65,10 @@
             tituloDatos: 'Registra tus datos',
             botonIrAPagar: true,
             botonVerde: true,
-            // Vista previa bloqueada con su nombre, en la pantalla de pago y en la final
-            certificadoBloqueado: true,
-            certTipo: 'Certificado',
-            certListo: 'Tu certificado ya está listo',
-            certTexto: 'Recibió capacitación en buenas prácticas de manipulación de alimentos (BPM), de acuerdo con el Decreto 3075 de 1997 y la Resolución 2674 de 2013, con una intensidad de 10 horas.',
+            // Examen sobrio: tema y "Por qué" en cada pregunta, y pantalla de resultado antes de los datos
+            examenEducativo: true,
+            resultadoTexto: 'Tu certificado queda listo para emitirse a tu nombre.',
+            botonResultado: 'Emitir mi certificado',
             // A la vista debajo del pago, sin desplegar nada
             claves: [
                 { t: 'Válido ante la Secretaría de Salud', d: 'Cumple la Resolución 2674 de 2013' },
@@ -93,20 +92,20 @@
             // Para volver a Wompi, quitar esta línea.
             pagoWhatsapp: true,
             preguntas: [
-                { q: '¿Cuál es la norma principal que regula la manipulación de alimentos en Colombia?', options: ['Resolución 2674 de 2013', 'Código de Policía', 'Ley 100'], a: 0 },
-                { q: 'La contaminación cruzada ocurre cuando:', options: ['Se lavan bien los alimentos', 'Se mezclan alimentos crudos con cocidos', 'Se congela la carne'], a: 1 },
-                { q: '¿Cuánto tiempo mínimo debe durar el lavado de manos?', options: ['5 segundos', '20 a 30 segundos con jabón', 'Solo enjuagar con agua'], a: 1 },
-                { q: '¿Cuál es la zona de temperatura de peligro para los alimentos?', options: ['Entre 5°C y 60°C', 'Menos de 0°C', 'Más de 100°C'], a: 0 },
-                { q: 'Si tienes gripe o heridas en las manos, ¿qué debes hacer?', options: ['Usar tapabocas y seguir trabajando', 'Informar al jefe y no manipular alimentos', 'Ponerse doble guante'], a: 1 },
-                { q: 'El agua utilizada para preparar alimentos debe ser:', options: ['De río', 'Potable', 'Lluvia'], a: 1 },
-                { q: '¿Cómo se deben almacenar los productos químicos de aseo?', options: ['Junto a la comida para tenerlos cerca', 'En un lugar separado y rotulado', 'En la nevera'], a: 1 },
-                { q: 'El carnet de manipulación de alimentos tiene validez ante:', options: ['Solo el restaurante donde trabajo', 'Secretaría de Salud (Nacional)', 'La policía de tránsito'], a: 1 },
-                { q: '¿Qué indumentaria es obligatoria para un manipulador de alimentos?', options: ['Ropa deportiva cómoda', 'Uniforme de color claro, gorro y sin joyas', 'Cualquier ropa limpia'], a: 1 },
-                { q: 'Las uñas de un manipulador de alimentos deben estar:', options: ['Pintadas para verse bien', 'Largas pero limpias', 'Cortas, limpias y sin esmalte'], a: 2 }
+                { q: '¿Cuál es la norma principal que regula la manipulación de alimentos en Colombia?', options: ['Resolución 2674 de 2013', 'Código de Policía', 'Ley 100'], a: 0, tema: 'Normativa', por: 'La Resolución 2674 de 2013 del Ministerio de Salud fija los requisitos sanitarios para quienes preparan, almacenan, transportan o venden alimentos, y exige que los manipuladores estén capacitados.' },
+                { q: 'La contaminación cruzada ocurre cuando:', options: ['Se lavan bien los alimentos', 'Se mezclan alimentos crudos con cocidos', 'Se congela la carne'], a: 1, tema: 'Contaminación y temperaturas', por: 'Es el paso de microorganismos de un alimento crudo a uno listo para comer, por contacto directo o a través de tablas, cuchillos y manos. Por eso crudos y cocidos se guardan y se manipulan por separado.' },
+                { q: '¿Cuánto tiempo mínimo debe durar el lavado de manos?', options: ['5 segundos', '20 a 30 segundos con jabón', 'Solo enjuagar con agua'], a: 1, tema: 'Higiene personal', por: 'Se necesitan de 20 a 30 segundos frotando con jabón palmas, dorso, entre los dedos y uñas para quitar la suciedad y los microorganismos. Enjuagar solo con agua no es suficiente.' },
+                { q: '¿Cuál es la zona de temperatura de peligro para los alimentos?', options: ['Entre 5°C y 60°C', 'Menos de 0°C', 'Más de 100°C'], a: 0, tema: 'Contaminación y temperaturas', por: 'Entre 5 °C y 60 °C las bacterias se multiplican muy rápido. Por eso los alimentos se mantienen fríos, por debajo de 5 °C, o calientes, por encima de 60 °C, y no se dejan al ambiente.' },
+                { q: 'Si tienes gripe o heridas en las manos, ¿qué debes hacer?', options: ['Usar tapabocas y seguir trabajando', 'Informar al jefe y no manipular alimentos', 'Ponerse doble guante'], a: 1, tema: 'Higiene personal', por: 'Una gripe o una herida pueden pasar microorganismos a los alimentos. Se informa al jefe y no se manipulan alimentos hasta recuperarse; el tapabocas o el doble guante no eliminan el riesgo.' },
+                { q: 'El agua utilizada para preparar alimentos debe ser:', options: ['De río', 'Potable', 'Lluvia'], a: 1, tema: 'Agua y almacenamiento', por: 'Solo el agua potable es segura para lavar, preparar alimentos y hacer hielo. El agua de río o de lluvia puede traer microorganismos y sustancias que no se ven.' },
+                { q: '¿Cómo se deben almacenar los productos químicos de aseo?', options: ['Junto a la comida para tenerlos cerca', 'En un lugar separado y rotulado', 'En la nevera'], a: 1, tema: 'Agua y almacenamiento', por: 'Los químicos de aseo van lejos de los alimentos, en un lugar exclusivo y en envases rotulados, para que no se confundan ni contaminen la comida.' },
+                { q: 'El carnet de manipulación de alimentos tiene validez ante:', options: ['Solo el restaurante donde trabajo', 'Secretaría de Salud (Nacional)', 'La policía de tránsito'], a: 1, tema: 'Normativa', por: 'La Secretaría de Salud es la autoridad que inspecciona restaurantes y demás negocios de alimentos, y ante ella se presenta el certificado. Sirve en cualquier trabajo del sector, no solo en uno.' },
+                { q: '¿Qué indumentaria es obligatoria para un manipulador de alimentos?', options: ['Ropa deportiva cómoda', 'Uniforme de color claro, gorro y sin joyas', 'Cualquier ropa limpia'], a: 1, tema: 'Higiene personal', por: 'El uniforme claro deja ver la suciedad, el gorro evita que caiga cabello en la comida y sin joyas no se acumulan microorganismos ni caen piezas en los alimentos.' },
+                { q: 'Las uñas de un manipulador de alimentos deben estar:', options: ['Pintadas para verse bien', 'Largas pero limpias', 'Cortas, limpias y sin esmalte'], a: 2, tema: 'Higiene personal', por: 'Bajo las uñas largas se acumulan suciedad y microorganismos, y el esmalte se puede desprender y caer en los alimentos. Por eso van cortas, limpias y sin esmalte.' }
             ]
         };
     </script>
     <script src="flujo/catalogo.js?v=1"></script>
-    <script src="flujo/flujo.js?v=24"></script>
+    <script src="flujo/flujo.js?v=25"></script>
 </body>
 </html>

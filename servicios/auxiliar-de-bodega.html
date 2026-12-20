@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-    <link rel="stylesheet" href="flujo/flujo.css?v=19" />
+    <link rel="stylesheet" href="flujo/flujo.css?v=20" />
 </head>
 <body>
     <div class="app">
@@ -65,11 +65,10 @@
             tituloDatos: 'Registra tus datos',
             botonIrAPagar: true,
             botonVerde: true,
-            // Vista previa bloqueada con su nombre, en la pantalla de pago y en la final
-            certificadoBloqueado: true,
-            certTipo: 'Diploma',
-            certListo: 'Tu diploma y tu certificado ya están listos',
-            certTexto: 'Cursó y aprobó la capacitación de Auxiliar de Bodega y Logística, con una intensidad de 40 horas.',
+            // Examen sobrio: tema y "Por qué" en cada pregunta, y pantalla de resultado antes de los datos
+            examenEducativo: true,
+            resultadoTexto: 'Tu diploma y tu certificado de 40 horas quedan listos para emitirse a tu nombre.',
+            botonResultado: 'Emitir mi diploma',
             // A la vista debajo del pago, sin desplegar nada
             claves: [
                 { t: 'Diploma + certificado de 40 horas', d: 'Para presentar en tu empresa o adjuntar a tu hoja de vida' },
@@ -95,10 +94,10 @@
             // neutros a propósito (los mismos grises en las dos opciones) para que la
             // respuesta se deduzca del conocimiento y no del color del dibujo.
             preguntas: [
-                { q: "¿Cuál es el primer paso crítico al recibir mercancía en la bodega?", options: ["Almacenarla de inmediato", "Verificar la factura contra el físico y el estado del producto", "Firmar la remisión sin revisar"], a: 1 },
+                { q: "¿Cuál es el primer paso crítico al recibir mercancía en la bodega?", options: ["Almacenarla de inmediato", "Verificar la factura contra el físico y el estado del producto", "Firmar la remisión sin revisar"], a: 1, tema: 'Recepción y despacho', por: 'Antes de guardar nada se compara la factura o remisión con lo que llegó: referencias, cantidades y estado del producto. Si algo no cuadra se anota como novedad antes de firmar; después ya no hay cómo reclamar.' },
 
                 { q: "Estas tres cajas del mismo producto llegaron en fechas distintas. Aplicando PEPS (FIFO), ¿cuál debe despacharse primero?",
-                  options: ["La caja A", "La caja B", "La caja C"], a: 0,
+                  options: ["La caja A", "La caja B", "La caja C"], a: 0, tema: 'Almacenamiento', por: 'PEPS quiere decir primero en entrar, primero en salir. La caja A es la que lleva más tiempo en la bodega: despacharla primero evita que se venza, se dañe o se quede sin rotar.',
                   svg: `<svg viewBox="0 0 320 152" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif" role="img" aria-label="Tres cajas del mismo producto en un estante con su fecha de ingreso: caja A del 12 de enero, caja B del 3 de febrero y caja C del 20 de febrero">
                     <text x="160" y="16" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0158AD" letter-spacing="0.8">FECHA DE INGRESO A BODEGA</text>
                     <rect x="8" y="118" width="304" height="7" rx="2" fill="#cbd5e1"/>
@@ -118,12 +117,12 @@
                     <text x="256" y="101" text-anchor="middle" font-size="11.5" font-weight="600" fill="#475569">20 feb</text>
                   </svg>` },
 
-                { q: "El proceso de 'picking' consiste en:", options: ["Recolectar y alistar los productos de un pedido", "Barrer y ordenar los pasillos", "Cargar el camión de despacho"], a: 0 },
+                { q: "El proceso de 'picking' consiste en:", options: ["Recolectar y alistar los productos de un pedido", "Barrer y ordenar los pasillos", "Cargar el camión de despacho"], a: 0, tema: 'Alistamiento e inventarios', por: 'Picking es recoger de sus ubicaciones los productos de cada pedido, en las cantidades exactas, y dejarlos listos para empacar y despachar. Es donde más errores se cometen, por eso se revisa.' },
 
-                { q: "¿Cuáles son los EPP indispensables para un auxiliar de bodega?", options: ["Gorra y gafas de sol", "Botas de seguridad, casco y guantes", "Guantes de lana y bufanda"], a: 1 },
+                { q: "¿Cuáles son los EPP indispensables para un auxiliar de bodega?", options: ["Gorra y gafas de sol", "Botas de seguridad, casco y guantes", "Guantes de lana y bufanda"], a: 1, tema: 'Seguridad', por: 'Las botas de seguridad protegen de golpes y de cargas que caen, el casco de objetos que caen desde los racks, y los guantes de cortes y astillas al mover cajas y estibas.' },
 
                 { q: "Observa las dos posturas para levantar la caja del suelo. ¿Cuál es la correcta?",
-                  options: ["La postura A", "La postura B", "Las dos son igual de seguras"], a: 1,
+                  options: ["La postura A", "La postura B", "Las dos son igual de seguras"], a: 1, tema: 'Seguridad', por: 'Se levanta con la fuerza de las piernas: rodillas flexionadas, espalda recta y la carga pegada al cuerpo. Doblar la espalda con las piernas rectas sobrecarga la columna y causa lesiones lumbares.',
                   svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif" role="img" aria-label="Dos posturas para levantar una caja del suelo. En la postura A la persona tiene las piernas rectas y la espalda doblada hacia adelante. En la postura B la persona está agachada con las rodillas flexionadas, la espalda recta y la caja pegada al cuerpo">
                     <rect x="6" y="4" width="150" height="148" rx="12" fill="#f1f5f9"/>
                     <rect x="164" y="4" width="150" height="148" rx="12" fill="#f1f5f9"/>
@@ -160,12 +159,12 @@
                     <text x="239" y="172" text-anchor="middle" font-size="12.5" font-weight="900" fill="#0158AD" letter-spacing="0.5">POSTURA B</text>
                   </svg>` },
 
-                { q: "Un conteo cíclico de inventario sirve para:", options: ["Contar toda la bodega una sola vez al año", "Verificar referencias específicas de forma periódica", "Dar de baja los productos sin rotación"], a: 1 },
+                { q: "Un conteo cíclico de inventario sirve para:", options: ["Contar toda la bodega una sola vez al año", "Verificar referencias específicas de forma periódica", "Dar de baja los productos sin rotación"], a: 1, tema: 'Alistamiento e inventarios', por: 'El conteo cíclico revisa unas pocas referencias cada semana o cada mes, sin parar la operación. Así los errores se detectan a tiempo y no hay que esperar al inventario general.' },
 
-                { q: "Si encuentras un producto averiado durante el alistamiento, debes:", options: ["Despacharlo igual para no retrasar el pedido", "Reportarlo como novedad de inmediato y separarlo", "Guardarlo al fondo de la estantería"], a: 1 },
+                { q: "Si encuentras un producto averiado durante el alistamiento, debes:", options: ["Despacharlo igual para no retrasar el pedido", "Reportarlo como novedad de inmediato y separarlo", "Guardarlo al fondo de la estantería"], a: 1, tema: 'Alistamiento e inventarios', por: 'Un producto averiado no se despacha. Se separa para que no se mezcle con el bueno y se reporta de una vez, para reponerlo a tiempo y descontarlo del inventario.' },
 
                 { q: "Estos dos arrumes llevan las mismas cajas. ¿Cuál está bien armado?",
-                  options: ["El arrume A", "El arrume B", "Da igual, el peso no importa"], a: 0,
+                  options: ["El arrume A", "El arrume B", "Da igual, el peso no importa"], a: 0, tema: 'Almacenamiento', por: 'Lo pesado va abajo y lo liviano arriba. En el arrume A la caja de 25 kilos sirve de base; en el B aplasta a la de 5 kilos y el arrume puede ceder o caerse.',
                   svg: `<svg viewBox="0 0 320 166" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif" role="img" aria-label="Dos arrumes sobre estiba con las mismas cajas. En el arrume A la caja de 25 kilos va abajo y la de 5 kilos arriba. En el arrume B la de 5 kilos va abajo y la de 25 kilos arriba">
                     <rect x="52" y="34" width="60" height="30" rx="3" fill="#eef2f7" stroke="#94a3b8" stroke-width="2"/>
                     <text x="82" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">5 kg</text>
@@ -183,10 +182,10 @@
                     <text x="238" y="160" text-anchor="middle" font-size="12" font-weight="800" fill="#0158AD">ARRUME B</text>
                   </svg>` },
 
-                { q: "El almacenamiento en altura debe hacerse sobre:", options: ["Racks o estanterías certificadas", "Estibas apiladas sin límite en el piso", "Mesas de madera improvisadas"], a: 0 },
+                { q: "El almacenamiento en altura debe hacerse sobre:", options: ["Racks o estanterías certificadas", "Estibas apiladas sin límite en el piso", "Mesas de madera improvisadas"], a: 0, tema: 'Almacenamiento', por: 'En altura solo se almacena en racks o estanterías hechas para ese peso y bien ancladas. Las estibas apiladas sin control o los muebles improvisados pueden ceder o volcarse.' },
 
                 { q: "¿Cuál de estas dos formas de almacenar la mercancía es la correcta?",
-                  options: ["La opción A: sobre estiba, separada del piso", "La opción B: apoyada directamente en el piso", "Las dos se pueden usar sin problema"], a: 0,
+                  options: ["La opción A: sobre estiba, separada del piso", "La opción B: apoyada directamente en el piso", "Las dos se pueden usar sin problema"], a: 0, tema: 'Almacenamiento', por: 'La mercancía va sobre estibas, separada del piso, para protegerla de la humedad, el polvo y las plagas, y para poder moverla con el gato o el montacargas.',
                   svg: `<svg viewBox="0 0 320 158" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif" role="img" aria-label="Opción A: las cajas van sobre una estiba separada del piso. Opción B: las cajas se apoyan directamente sobre el piso">
                     <rect x="34" y="34" width="96" height="42" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
                     <rect x="34" y="78" width="96" height="26" rx="3" fill="#eef2f7" stroke="#94a3b8" stroke-width="2"/>
@@ -202,10 +201,10 @@
                     <text x="238" y="152" text-anchor="middle" font-size="12" font-weight="800" fill="#0158AD">OPCIÓN B</text>
                   </svg>` },
 
-                { q: "¿Qué documento respalda la salida de mercancía hacia el cliente?", options: ["La remisión o factura de despacho", "Una nota en el cuaderno del turno", "El correo del vendedor"], a: 0 },
+                { q: "¿Qué documento respalda la salida de mercancía hacia el cliente?", options: ["La remisión o factura de despacho", "Una nota en el cuaderno del turno", "El correo del vendedor"], a: 0, tema: 'Recepción y despacho', por: 'La remisión o la factura de despacho dice qué sale, cuánto y para quién. Con ella el cliente firma el recibido y la bodega descuenta la mercancía del inventario.' },
 
                 { q: "En esta bodega las ubicaciones se rotulan como pasillo-rack-nivel. ¿Cómo se lee la casilla marcada?",
-                  options: ["A-03-2", "2-03-A", "03-A-2"], a: 0,
+                  options: ["A-03-2", "2-03-A", "03-A-2"], a: 0, tema: 'Almacenamiento', por: 'Se lee en el orden del rótulo: pasillo A, rack 03, nivel 2. Con las ubicaciones rotuladas cualquier persona encuentra un producto sin recorrer toda la bodega.',
                   svg: `<svg viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif" role="img" aria-label="Rack del pasillo A con cuatro columnas numeradas 01 a 04 y tres niveles. La casilla marcada está en la columna 03, nivel 2">
                     <text x="172" y="14" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0158AD" letter-spacing="0.8">PASILLO A</text>
                     <text x="24" y="49" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94a3b8">NIVEL 3</text>
@@ -229,7 +228,7 @@
                   </svg>` },
 
                 { q: "Este es el flujo de la mercancía dentro de la bodega. ¿Qué paso falta en el recuadro 3?",
-                  options: ["Picking y alistamiento del pedido", "Compra al proveedor", "Cobro de la factura al cliente"], a: 0,
+                  options: ["Picking y alistamiento del pedido", "Compra al proveedor", "Cobro de la factura al cliente"], a: 0, tema: 'Alistamiento e inventarios', por: 'Dentro de la bodega el orden es recibir, almacenar, alistar (picking) y despachar. La compra al proveedor y el cobro al cliente los hacen otras áreas de la empresa.',
                   svg: `<svg viewBox="0 0 320 214" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif" role="img" aria-label="Flujo de la bodega en cuatro pasos: 1 recepción, 2 almacenamiento, 3 paso faltante marcado con un signo de interrogación, y 4 despacho">
                     <rect x="54" y="4" width="212" height="38" rx="9" fill="#eef2f7" stroke="#cbd5e1" stroke-width="2"/>
                     <text x="160" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">1. Recepción</text>
@@ -246,13 +245,13 @@
                     <text x="160" y="196" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">4. Despacho</text>
                   </svg>` },
 
-                { q: "En el Kardex, la diferencia entre el stock del sistema y el conteo físico se registra como:", options: ["Faltante o sobrante de inventario", "Descuento comercial", "Devolución del proveedor"], a: 0 },
+                { q: "En el Kardex, la diferencia entre el stock del sistema y el conteo físico se registra como:", options: ["Faltante o sobrante de inventario", "Descuento comercial", "Devolución del proveedor"], a: 0, tema: 'Alistamiento e inventarios', por: 'El Kardex lleva las entradas, las salidas y el saldo de cada referencia. Si el conteo físico da menos que el sistema es un faltante; si da más, un sobrante. Los dos se reportan.' },
 
-                { q: "Antes de cargar el camión de despacho, el auxiliar debe:", options: ["Verificar que las referencias y cantidades coincidan con la remisión", "Subir la carga en el orden que resulte más rápido", "Dejar la revisión en manos del conductor"], a: 0 }
+                { q: "Antes de cargar el camión de despacho, el auxiliar debe:", options: ["Verificar que las referencias y cantidades coincidan con la remisión", "Subir la carga en el orden que resulte más rápido", "Dejar la revisión en manos del conductor"], a: 0, tema: 'Recepción y despacho', por: 'Antes de cargar se confirma que referencias y cantidades coincidan con la remisión. Corregir un error en la bodega es fácil; cuando el camión ya salió, cuesta otro viaje y la confianza del cliente.' }
             ]
         };
     </script>
     <script src="flujo/catalogo.js?v=1"></script>
-    <script src="flujo/flujo.js?v=24"></script>
+    <script src="flujo/flujo.js?v=25"></script>
 </body>
 </html>
