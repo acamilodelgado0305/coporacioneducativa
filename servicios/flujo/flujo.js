@@ -10,8 +10,8 @@
  *   - `sinInicio`: la página abre directo en el examen, sin la pantalla de bienvenida.
  *   - `botonContinuar`: tras responder, se avanza con el botón "Continuar" en vez de
  *     pasar solo a la siguiente pregunta.
- *   - `sinEtiquetas`: en el formulario de datos, el nombre de cada campo va dentro de la
- *     casilla (placeholder) y no encima; las etiquetas quedan solo para lectores de pantalla.
+ *   - `sinEtiquetas`: ya no cambia nada. Desde dic 2026 el formulario de datos usa etiquetas
+ *     flotantes en todos los cursos: el nombre del campo va dentro de la casilla y sube al escribir.
  *   - `tituloDatos`: título del formulario de datos, en lugar del aviso "¡Aprobaste con X/Y!".
  *   - `botonIrAPagar` (con `nequiUrl`): debajo del resumen van el valor, el botón "Ir a pagar",
  *     "Pago seguro con Wompi" (sin logos de medios de pago), "Prefiero pagar por WhatsApp" y la
@@ -382,6 +382,46 @@
                 <button class="btn-link" onclick="F.confirmar()">Prefiero pagar por WhatsApp</button>`;
     }
 
+    // Pantalla de pago con pasarela (`botonIrAPagar` con link de Wompi), dic 2026: un solo
+    // resumen y una sola acción, para que nada distraiga del pago. Se conserva lo pedido:
+    // el pago justo debajo del resumen, "Pago seguro con Wompi" bajo el botón, "Prefiero
+    // pagar por WhatsApp" a la vista y las claves y preguntas debajo. El link de Wompi pide
+    // el número de documento (así se asigna el pago): al tocar "Ir a pagar" se copia.
+    function pedidoPasarela() {
+        return `
+            <section class="screen">
+                <button class="back" onclick="F.back()"><i class="fas fa-arrow-left"></i> Atrás</button>
+                <p class="kicker">Último paso</p>
+                <h1 class="h2">Confirma tu pedido</h1>
+                <div class="orden">
+                    <div class="orden-prod">
+                        <span class="orden-ico"><i class="fas fa-award"></i></span>
+                        <div><b>${C.producto}</b><span>${C.validez ? 'Vigencia ' + C.validez + ' · ' : ''}Llega a tu correo en PDF</span></div>
+                    </div>
+                    <dl class="orden-datos">
+                        <div><dt>A nombre de</dt><dd>${esc(S.user.name)}</dd></div>
+                        <div><dt>Documento</dt><dd>${esc((S.user.type + ' ' + S.user.num).trim())}<small>Wompi te lo pedirá: lo copiamos por ti</small></dd></div>
+                        <div><dt>Envío a</dt><dd><span>${esc(S.user.email)}</span><button class="link" onclick="F.back()">Cambiar</button></dd></div>
+                    </dl>
+                    <div class="orden-total"><span>Total</span><b>${PRECIO_TXT} <small>COP</small></b></div>
+                </div>
+                <button class="btn btn-pagar" onclick="F.pagarNequi()">Ir a pagar <i class="fas fa-arrow-right"></i></button>
+                <p class="pago-wompi"><i class="fas fa-lock"></i> Pago seguro con <img src="${WOMPI_LOGO}" alt="Wompi" width="59" height="14" onerror="this.replaceWith('Wompi')"></p>
+                <button class="btn-link pago-wa" onclick="F.confirmar()"><i class="fab fa-whatsapp"></i> Prefiero pagar por WhatsApp</button>
+                ${C.claves ? `
+                <ul class="garantias">${C.claves.map(k => `
+                    <li><i class="fas fa-circle-check"></i><span><b>${k.t}</b>${k.d ? `<span>${k.d}</span>` : ''}</span></li>`).join('')}
+                </ul>` : ''}
+                ${C.faq ? `
+                <div class="how faq">
+                    <p class="how-title">Preguntas frecuentes</p>
+                    ${C.faq.map(f => `
+                    <details><summary>${f.q}</summary><p>${f.a}</p></details>`).join('')}
+                </div>` : ''}
+                <button class="btn-link reset-link discreto" onclick="F.reset()">Iniciar un nuevo proceso</button>
+            </section>`;
+    }
+
     // Pasos del pedido cuando el pago se coordina por WhatsApp
     function comoSigueWhatsApp() {
         return `
@@ -546,44 +586,57 @@
                     <i class="fas fa-circle-check"></i>
                     <div><b>¡Aprobaste con ${S.quiz.score}/${TOTAL}!</b><span>Completa tus datos para emitir ${C.entrega}</span></div>
                 </div>`}
-                <form id="f-datos" class="form${C.sinEtiquetas ? ' sin-etiquetas' : ''}" onsubmit="F.submitDatos(event)">
-                    <label class="field">
-                        <span class="label">Nombre completo</span>
-                        <input id="in-name" class="input" required autocomplete="name" autocapitalize="words"
-                               placeholder="${C.sinEtiquetas ? 'Nombre completo' : 'Nombres y apellidos'}" value="${esc(S.user.name)}" oninput="F.onName(this)">
-                        <span class="hint">Así aparecerá en tu certificado</span>
-                    </label>
-                    <div class="field">
-                        <label class="label" for="in-doc">Tipo y número de documento</label>
-                        <div class="doc-row">
-                            <select id="in-doctype" class="input${S.user.type === 'PAS' ? ' wide' : ''}" aria-label="Tipo de documento" onchange="F.onDocType(this)">
-                                ${Object.keys(DOCS).map(k => `<option value="${k}" ${S.user.type === k ? 'selected' : ''}>${DOCS[k]}</option>`).join('')}
-                            </select>
-                            <input id="in-doc" class="input" required autocomplete="off" maxlength="20" placeholder="${C.sinEtiquetas ? 'N.º de documento' : 'Sin puntos'}"
-                                   value="${esc(S.user.num)}" oninput="F.onDoc(this)">
+                <form id="f-datos" class="form" novalidate onsubmit="F.submitDatos(event)" onkeydown="F.onFormKey(event)">
+                    <div class="grupo" role="group" aria-labelledby="g-cert">
+                        <p class="grupo-t" id="g-cert"><i class="fas fa-id-card"></i> Datos del certificado</p>
+                        <div class="fl" data-campo="name">
+                            <input id="in-name" class="fl-input" placeholder=" " required autocomplete="name" autocapitalize="words"
+                                   enterkeyhint="next" aria-describedby="hint-name" value="${esc(S.user.name)}"
+                                   oninput="F.onName(this)" onblur="F.onNameBlur(this)">
+                            <label class="fl-label" for="in-name">Nombre completo</label>
                         </div>
+                        <p class="hint" id="hint-name">${HINT.name()}</p>
+                        <div class="doc-row">
+                            <div class="fl fl-select${S.user.type === 'PAS' ? ' wide' : ''}">
+                                <select id="in-doctype" class="fl-input" onchange="F.onDocType(this)">
+                                    ${Object.keys(DOCS).map(k => `<option value="${k}" ${S.user.type === k ? 'selected' : ''}>${DOCS[k]}</option>`).join('')}
+                                </select>
+                                <label class="fl-label" for="in-doctype">Tipo</label>
+                            </div>
+                            <div class="fl" data-campo="doc">
+                                <input id="in-doc" class="fl-input" placeholder=" " required autocomplete="off" autocorrect="off" maxlength="20"
+                                       enterkeyhint="next" aria-describedby="hint-doc" value="${esc(S.user.num)}"
+                                       oninput="F.onDoc(this)" onblur="F.validar('doc', true)">
+                                <label class="fl-label" for="in-doc">Número de documento</label>
+                            </div>
+                        </div>
+                        <p class="hint" id="hint-doc">${HINT.doc()}</p>
                     </div>
-                    <div class="field">
-                        <label class="label" for="in-email">Correo electrónico</label>
-                        <input id="in-email" class="input" type="email" required autocomplete="email" inputmode="email"
-                               autocapitalize="off" spellcheck="false" placeholder="${C.sinEtiquetas ? 'Correo electrónico' : 'tucorreo@gmail.com'}"
-                               value="${esc(S.user.email)}" onblur="F.checkEmail()" oninput="F.onEmailInput()">
+                    <div class="grupo" role="group" aria-labelledby="g-envio">
+                        <p class="grupo-t" id="g-envio"><i class="fas fa-paper-plane"></i> Dónde lo recibes</p>
+                        <div class="fl" data-campo="email">
+                            <input id="in-email" class="fl-input" type="email" placeholder=" " required autocomplete="email" inputmode="email"
+                                   autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" aria-describedby="hint-email"
+                                   value="${esc(S.user.email)}" oninput="F.onEmailInput()" onblur="F.onEmailBlur()">
+                            <label class="fl-label" for="in-email">Correo electrónico</label>
+                        </div>
+                        <div id="email-dominios" class="dominios" hidden></div>
                         <button type="button" id="email-suggest" class="email-suggest" hidden onclick="F.applyEmail()"></button>
-                        <p class="hint">Aquí te llega ${C.entrega} en PDF</p>
+                        <p class="hint" id="hint-email">${HINT.email()}</p>
+                        <div class="fl fl-tel" data-campo="phone">
+                            <input id="in-phone" class="fl-input" type="tel" placeholder=" " required inputmode="numeric" autocomplete="tel-national"
+                                   enterkeyhint="done" aria-describedby="hint-phone" value="${esc(formatoCelular(S.user.phone))}"
+                                   oninput="F.onPhone(this)" onblur="F.validar('phone', true)">
+                            <label class="fl-label" for="in-phone">Celular con WhatsApp</label>
+                            <span class="fl-prefix" aria-hidden="true">+57</span>
+                        </div>
+                        <p class="hint" id="hint-phone">${HINT.phone()}</p>
                     </div>
-                    <div class="field">
-                        <label class="label" for="in-phone">Celular con WhatsApp</label>
-                        <span class="input-group">
-                            <span class="prefix"><i class="fab fa-whatsapp"></i> +57</span>
-                            <input id="in-phone" class="input" type="tel" required inputmode="numeric" autocomplete="tel-national"
-                                   pattern="3[0-9]{9}" title="Celular de 10 dígitos que empieza por 3"
-                                   placeholder="${C.sinEtiquetas ? 'Celular con WhatsApp' : '310 123 4567'}" value="${esc(S.user.phone)}" oninput="F.onPhone(this)">
-                        </span>
-                    </div>
-                    <label class="consent">
-                        <input id="in-consent" type="checkbox" required ${S.consent ? 'checked' : ''}>
+                    <label class="consent" id="consent-box">
+                        <input id="in-consent" type="checkbox" required ${S.consent ? 'checked' : ''} onchange="F.validar('consent')">
                         <span>Autorizo el tratamiento de mis datos para emitir mi certificado y contactarme sobre este proceso (Ley 1581 de 2012).</span>
                     </label>
+                    <p class="hint fl-error-txt" id="hint-consent" hidden></p>
                     <details class="privacy">
                         <summary>Ver aviso de privacidad</summary>
                         <div>
@@ -603,7 +656,7 @@
 
         // Con `certificadoBloqueado` el nombre y el documento se ven en el certificado,
         // así que el resumen deja solo la validez y el correo
-        pedido: () => `
+        pedido: () => C.botonIrAPagar && PAGO_URL && !C.certificadoBloqueado ? pedidoPasarela() : `
             <section class="screen">
                 <button class="back" onclick="F.back()"><i class="fas fa-arrow-left"></i> Atrás</button>
                 ${C.certificadoBloqueado ? `
@@ -679,7 +732,7 @@
                 <h1 class="h2">¡Ya casi, ${esc(firstName())}!</h1>
                 <p class="lead">Completa tu pago ${EN_LINEA ? '' : 'con Nequi '}en la página de Wompi. Apenas se apruebe, te enviamos ${C.entrega} en PDF a <b>${esc(S.user.email)}</b>.</p>
                 ${C.certificadoBloqueado ? certBloqueado() : ''}
-                <p class="note"><i class="fas fa-circle-info"></i><span>¿Se cerró la página de pago? Ábrela de nuevo con el botón de abajo. El valor a pagar es <b>${PRECIO_TXT}</b>.</span></p>
+                <p class="note"><i class="fas fa-circle-info"></i><span>¿Se cerró la página de pago? Ábrela de nuevo con el botón de abajo. El valor a pagar es <b>${PRECIO_TXT}</b>.${C.botonIrAPagar && C.valorEnLink && S.user.num ? ` Donde Wompi pida tu número de identificación escribe <b>${esc(S.user.num)}</b>.` : ''}</span></p>
                 ${recomendados()}
             </section>
             <div class="actions">
@@ -834,15 +887,96 @@
     function setupDocInput() {
         const input = $('in-doc');
         if (!input) return;
-        const numeric = docIsNumeric(S.user.type);
-        input.inputMode = numeric ? 'numeric' : 'text';
-        input.pattern = numeric ? '[0-9]{5,12}' : '[A-Za-z0-9]{4,20}';
-        input.title = numeric ? 'Solo números, sin puntos ni espacios' : 'Letras y números, sin espacios';
+        input.inputMode = docIsNumeric(S.user.type) ? 'numeric' : 'text';
+    }
+
+    // Texto de ayuda debajo de cada campo; cuando hay un error, el error va en su lugar
+    const HINT = {
+        name:    () => nombreHint(),
+        doc:     () => '',   // los puntos y espacios se quitan solos al escribir
+        email:   () => 'Aquí te llega ' + C.entrega + ' en PDF',
+        phone:   () => '',
+        consent: () => ''
+    };
+
+    // Mientras escribe ve su nombre tal como saldrá: "laura GÓMEZ" → "Laura Gómez"
+    function nombreHint() {
+        const n = toTitleCase(S.user.name);
+        return n.length > 2 ? 'En tu certificado: <b>' + esc(n) + '</b>' : 'Así aparecerá en tu certificado';
+    }
+
+    // Se ve "310 123 4567"; se guarda sin espacios
+    function formatoCelular(v) {
+        const d = String(v || '').replace(/\D/g, '').slice(0, 10);
+        return [d.slice(0, 3), d.slice(3, 6), d.slice(6)].filter(Boolean).join(' ');
+    }
+
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
+
+    // El error del campo en palabras sencillas, o '' si está bien
+    function errorDe(campo) {
+        if (campo === 'name') {
+            const v = $('in-name').value.trim();
+            if (!v) return 'Escribe tu nombre completo';
+            return v.split(/\s+/).filter(p => p.length > 1).length < 2 ? 'Escribe tu nombre y tu apellido, como en tu documento' : '';
+        }
+        if (campo === 'doc') {
+            const v = $('in-doc').value;
+            if (!v) return 'Escribe tu número de documento';
+            if (docIsNumeric(S.user.type)) return v.length < 5 || v.length > 12 ? 'Revisa el número: debe tener entre 5 y 12 dígitos' : '';
+            return v.length < 4 ? 'Revisa el número de documento' : '';
+        }
+        if (campo === 'email') {
+            const v = $('in-email').value.trim();
+            if (!v) return 'Escribe tu correo: ahí te llega ' + C.entrega;
+            return EMAIL_RE.test(v) ? '' : 'Revisa tu correo, parece incompleto (ej.: nombre@gmail.com)';
+        }
+        if (campo === 'phone') {
+            const v = $('in-phone').value.replace(/\D/g, '');
+            if (!v) return 'Escribe tu número de celular';
+            return /^3\d{9}$/.test(v) ? '' : 'El celular debe tener 10 dígitos y empezar por 3';
+        }
+        if (campo === 'consent') return $('in-consent').checked ? '' : 'Marca la casilla para poder emitir ' + C.entrega;
+        return '';
+    }
+
+    // Muestra u oculta el error debajo del campo. `suave` (al salir del campo): si lo
+    // dejó vacío no se le regaña todavía; eso se avisa al tocar Continuar.
+    function validar(campo, suave) {
+        const hint = $('hint-' + campo);
+        const input = $('in-' + campo);
+        if (!hint || !input) return true;
+        const caja = campo === 'consent' ? $('consent-box') : input.closest('.fl');
+        const err = errorDe(campo);
+        const mostrar = err && !(suave && campo !== 'consent' && !input.value.trim());
+        caja.classList.toggle('error', !!mostrar);
+        caja.classList.toggle('ok', !err && campo !== 'consent');
+        input.setAttribute('aria-invalid', mostrar ? 'true' : 'false');
+        hint.classList.toggle('fl-error-txt', !!mostrar);
+        hint.innerHTML = mostrar ? '<i class="fas fa-circle-exclamation"></i> ' + esc(err) : HINT[campo]();
+        if (campo === 'consent') hint.hidden = !mostrar;
+        return !err;
+    }
+
+    // Mientras escribe: si el campo tenía un error, se quita apenas lo corrige
+    function revalidar(campo) {
+        const caja = $('in-' + campo).closest('.fl');
+        if (caja.classList.contains('error')) validar(campo);
+        else caja.classList.remove('ok');
     }
 
     function onName(input) {
         S.user.name = input.value;
         save();
+        revalidar('name');
+        if (!input.closest('.fl').classList.contains('error')) $('hint-name').innerHTML = nombreHint();
+    }
+
+    // Al salir del campo el nombre queda como saldrá en el certificado
+    function onNameBlur(input) {
+        const n = toTitleCase(input.value);
+        if (n !== input.value) { input.value = n; S.user.name = n; save(); }
+        validar('name', true);
     }
 
     function onDoc(input) {
@@ -850,13 +984,34 @@
         if (clean !== input.value) input.value = clean;
         S.user.num = clean;
         save();
+        revalidar('doc');
     }
 
     function onDocType(select) {
         S.user.type = select.value;
-        select.classList.toggle('wide', S.user.type === 'PAS');   // "Pasaporte" no cabe en el ancho de "CC"
+        select.closest('.fl').classList.toggle('wide', S.user.type === 'PAS');   // "Pasaporte" no cabe en el ancho de "CC"
         setupDocInput();
         onDoc($('in-doc'));
+    }
+
+    // "Siguiente" en el teclado del celular pasa al campo que sigue; en el último,
+    // "Listo" cierra el teclado y lleva a la autorización o continúa.
+    const ORDEN = ['in-name', 'in-doc', 'in-email', 'in-phone'];
+    function onFormKey(e) {
+        if (e.key !== 'Enter' || e.target.tagName !== 'INPUT' || e.target.type === 'checkbox') return;
+        e.preventDefault();
+        const i = ORDEN.indexOf(e.target.id);
+        if (i >= 0 && i < ORDEN.length - 1) { $(ORDEN[i + 1]).focus(); return; }
+        e.target.blur();
+        if (!$('in-consent').checked && ORDEN.every(id => !errorDe(id.slice(3)))) {
+            const box = $('consent-box');
+            box.scrollIntoView({ block: 'center', behavior: 'smooth' });
+            box.classList.remove('llamar');
+            void box.offsetWidth;   // reinicia la animación
+            box.classList.add('llamar');
+            return;
+        }
+        submitDatos({ preventDefault() {} });
     }
 
     // Un correo mal escrito = un certificado que nunca llega. Sugerimos la corrección
@@ -897,6 +1052,7 @@
         box.querySelector('b').textContent = suggestion;
         box.dataset.value = suggestion;
         box.hidden = false;
+        $('in-email').closest('.fl').classList.remove('ok');   // sin visto bueno mientras haya duda
         emailSuggestShownFor = value;
         return true;
     }
@@ -905,6 +1061,49 @@
         $('email-suggest').hidden = true;
         S.user.email = $('in-email').value.trim();
         save();
+        revalidar('email');
+        mostrarDominios();
+    }
+
+    // Botones "@gmail.com", "@hotmail.com"... para no escribir el final del correo
+    const DOMINIOS_RAPIDOS = ['gmail.com', 'hotmail.com', 'outlook.com', 'yahoo.com'];
+    function mostrarDominios() {
+        const box = $('email-dominios');
+        const v = $('in-email').value.trim();
+        const at = v.indexOf('@');
+        const usuario = at < 0 ? v : v.slice(0, at);
+        const parcial = at < 0 ? '' : v.slice(at + 1).toLowerCase();
+        const opciones = usuario && !/[\s@]/.test(usuario) && !parcial.includes('.')
+            ? DOMINIOS_RAPIDOS.filter(d => d.startsWith(parcial))
+            : [];
+        box.hidden = !opciones.length;
+        box.innerHTML = opciones.map(d =>
+            `<button type="button" class="dominio" onmousedown="event.preventDefault()" onclick="F.ponerDominio('${d}')">@${d}</button>`).join('');
+    }
+
+    function ponerDominio(dominio) {
+        const input = $('in-email');
+        const v = input.value.trim();
+        const at = v.indexOf('@');
+        input.value = (at < 0 ? v : v.slice(0, at)) + '@' + dominio;
+        onEmailInput();
+        validar('email');
+        $('email-dominios').hidden = true;
+        // El dominio ya está bien escrito: no hace falta sugerir nada
+        emailSuggestShownFor = input.value.trim();
+        $('in-phone').focus();
+    }
+
+    // Se espera un momento: si tocó "@gmail.com", primero se completa el correo
+    let emailBlurTimer = null;
+    function onEmailBlur() {
+        clearTimeout(emailBlurTimer);
+        emailBlurTimer = setTimeout(() => {
+            if (!$('in-email') || document.activeElement === $('in-email')) return;
+            $('email-dominios').hidden = true;
+            validar('email', true);
+            checkEmail();
+        }, 180);
     }
 
     function applyEmail() {
@@ -912,6 +1111,8 @@
         $('in-email').value = box.dataset.value;
         box.hidden = true;
         onEmailInput();
+        $('email-dominios').hidden = true;
+        validar('email');
     }
 
     // Acepta "+57 310 123 4567" pegado desde los contactos y lo deja en 10 dígitos
@@ -919,13 +1120,27 @@
         let v = input.value.replace(/\D/g, '');
         if (v.length > 10 && v.startsWith('57')) v = v.slice(2);
         v = v.slice(0, 10);
-        if (v !== input.value) input.value = v;
+        const f = formatoCelular(v);
+        if (f !== input.value) {
+            const alFinal = input.selectionStart === input.value.length;
+            input.value = f;
+            if (alFinal) input.setSelectionRange(f.length, f.length);
+        }
         S.user.phone = v;
         save();
+        revalidar('phone');
     }
 
     function submitDatos(e) {
         e.preventDefault();
+        // Todos los errores a la vista; el cursor va al primero para corregirlo
+        const malos = ['name', 'doc', 'email', 'phone', 'consent'].filter(c => !validar(c));
+        if (malos.length) {
+            const primero = malos[0];
+            if (primero === 'consent') $('consent-box').scrollIntoView({ block: 'center', behavior: 'smooth' });
+            else $('in-' + primero).focus();
+            return;
+        }
         const email = $('in-email').value.trim();
         // Si el correo parece mal escrito, lo mostramos una vez antes de seguir
         if (emailSuggestShownFor !== email && checkEmail()) {
@@ -935,7 +1150,7 @@
         S.user.name = toTitleCase($('in-name').value);
         S.user.num = sanitizeDoc($('in-doc').value, S.user.type);
         S.user.email = email;
-        S.user.phone = $('in-phone').value;
+        S.user.phone = $('in-phone').value.replace(/\D/g, '');
         S.consent = {
             aceptado: true,
             fecha: new Date().toLocaleString('es-CO', { timeZone: 'America/Bogota' }),
@@ -980,8 +1195,10 @@
     }
 
     function pagarNequi() {
-        // Si el link de Wompi no trae el valor, lo copiamos para que solo lo pegue
+        // Si el link de Wompi no trae el valor, lo copiamos para que solo lo pegue. Si lo trae,
+        // en la pantalla de "Ir a pagar" copiamos el documento, que Wompi pide para asignar el pago.
         if (!C.valorEnLink) copyText(String(C.precio));
+        else if (C.botonIrAPagar && S.user.num) copyText(S.user.num);
         // Aviso de intento de pago a Telegram (n8n) en cada intento, como en el checkout anterior
         // (`boton` distingue la prueba del botón "Pagar en línea")
         trackEvent('payment_initiated', { metodo: 'Nequi', boton: C.botonIrAPagar ? 'Ir a pagar' : EN_LINEA ? 'Pagar en línea' : 'Nequi' });
@@ -1028,8 +1245,8 @@
     // ════════════════ API para los botones ════════════════
     window.F = {
         startExam, answer, continuar, retry, emitir,
-        onName, onDoc, onDocType,
-        checkEmail, onEmailInput, applyEmail, onPhone, submitDatos,
+        onName, onNameBlur, onDoc, onDocType,
+        checkEmail, onEmailInput, onEmailBlur, applyEmail, ponerDominio, onPhone, submitDatos, validar, onFormKey,
         pagarNequi, confirmar, abrirWhatsApp, back, reset
     };
 
