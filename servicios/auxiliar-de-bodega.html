@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-    <link rel="stylesheet" href="flujo/flujo.css?v=18" />
+    <link rel="stylesheet" href="flujo/flujo.css?v=19" />
 </head>
 <body>
     <div class="app">
@@ -65,6 +65,11 @@
             tituloDatos: 'Registra tus datos',
             botonIrAPagar: true,
             botonVerde: true,
+            // Vista previa bloqueada con su nombre, en la pantalla de pago y en la final
+            certificadoBloqueado: true,
+            certTipo: 'Diploma',
+            certListo: 'Tu diploma y tu certificado ya están listos',
+            certTexto: 'Cursó y aprobó la capacitación de Auxiliar de Bodega y Logística, con una intensidad de 40 horas.',
             // A la vista debajo del pago, sin desplegar nada
             claves: [
                 { t: 'Diploma + certificado de 40 horas', d: 'Para presentar en tu empresa o adjuntar a tu hoja de vida' },
@@ -248,6 +253,6 @@
         };
     </script>
     <script src="flujo/catalogo.js?v=1"></script>
-    <script src="flujo/flujo.js?v=23"></script>
+    <script src="flujo/flujo.js?v=24"></script>
 </body>
 </html>

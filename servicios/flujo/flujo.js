@@ -27,6 +27,11 @@
  *     WhatsApp). Con `botonIrAPagar`, la pantalla de pago queda igual (valor, nota, claves, faq)
  *     pero el botón es "Confirmar por WhatsApp" y no hay "Ir a pagar" ni "Pago seguro con Wompi".
  *     Para volver a la pasarela basta con quitar la opción.
+ *   - `certificadoBloqueado`: en la pantalla de pago (arriba del resumen) y en la final se ve
+ *     una vista previa del certificado con su nombre y su documento, con el resto borroso,
+ *     la marca "VISTA PREVIA" y "Se desbloquea con tu pago". En el pago va además "Aprobaste
+ *     con X de Y" y el título `certListo`. Textos: `certTipo` (p. ej. 'Diploma'), `certTexto`
+ *     (lo que certifica). No lleva logo ni nombre de la entidad emisora.
  *
  * Venta cruzada: en la pantalla final ("listo") se muestran otros cursos del catálogo
  * (flujo/catalogo.js, cargado antes de este archivo). El enlace lleva `?origen=<slug>`:
@@ -378,6 +383,29 @@
                 </div>`;
     }
 
+    // Certificado bloqueado (`certificadoBloqueado`): su nombre y su documento se leen
+    // tal cual saldrán; el texto del curso y la firma van borrosos, con la marca
+    // "VISTA PREVIA" y el candado, para que la captura no sirva como certificado.
+    // Sin logo ni nombre de la entidad emisora, a pedido del usuario.
+    function certBloqueado() {
+        const doc = (S.user.type + ' ' + S.user.num).trim();
+        return `
+                <div class="cert-bloq" role="img" aria-label="Vista previa de tu ${(C.certTipo || 'Certificado').toLowerCase()} a nombre de ${esc(S.user.name)}, bloqueada hasta el pago">
+                    <div class="cb-papel" aria-hidden="true">
+                        <p class="cb-tipo">${C.certTipo || 'Certificado'}</p>
+                        <p class="cb-kicker">Certifica que</p>
+                        <p class="cb-nombre">${esc(S.user.name)}</p>
+                        <p class="cb-doc">Documento: ${esc(doc)}</p>
+                        <div class="cb-borroso">
+                            <p class="cb-texto">${C.certTexto || ''}</p>
+                            <div class="cb-firma"><span class="cb-sello"><i class="fas fa-award"></i></span><span class="cb-linea"></span></div>
+                        </div>
+                        <span class="cb-marca">Vista previa</span>
+                    </div>
+                    <p class="cb-candado"><i class="fas fa-lock"></i> Se desbloquea con tu pago</p>
+                </div>`;
+    }
+
     // "Otros diplomados que te pueden interesar" (pantalla final)
     function recomendados() {
         if (!window.certitecRecomendados) return '';
@@ -523,16 +551,24 @@
                 <p class="fine"><i class="fas fa-lock"></i> Tus datos están protegidos</p>
             </div>`,
 
+        // Con `certificadoBloqueado` el nombre y el documento se ven en el certificado,
+        // así que el resumen deja solo la validez y el correo
         pedido: () => `
             <section class="screen">
                 <button class="back" onclick="F.back()"><i class="fas fa-arrow-left"></i> Atrás</button>
+                ${C.certificadoBloqueado ? `
+                ${S.quiz.score >= MIN_OK ? `<p class="aprobado"><i class="fas fa-circle-check"></i> Aprobaste con ${S.quiz.score} de ${TOTAL}</p>` : ''}
+                <h1 class="h2">${C.certListo || 'Tu certificado ya está listo'}</h1>
+                <p class="sub">Revisa tu nombre y tu documento: así saldrán.</p>
+                ${certBloqueado()}` : `
                 <h1 class="h2">Confirma tu pedido</h1>
-                <p class="sub">Revisa que tus datos estén bien: así saldrán en ${C.entrega}.</p>
+                <p class="sub">Revisa que tus datos estén bien: así saldrán en ${C.entrega}.</p>`}
                 <div class="summary">
-                    <div class="row"><span>Producto</span><span class="row-val"><b>${C.producto}</b></span></div>
+                    ${C.certificadoBloqueado ? '' : `<div class="row"><span>Producto</span><span class="row-val"><b>${C.producto}</b></span></div>`}
                     ${C.validez ? `<div class="row"><span>Validez</span><span class="row-val"><b>${C.validez}</b></span></div>` : ''}
+                    ${C.certificadoBloqueado ? '' : `
                     <div class="row"><span>A nombre de</span><span class="row-val"><b>${esc(S.user.name)}</b></span></div>
-                    <div class="row"><span>Documento</span><span class="row-val"><b>${esc(S.user.type + ' ' + S.user.num)}</b></span></div>
+                    <div class="row"><span>Documento</span><span class="row-val"><b>${esc(S.user.type + ' ' + S.user.num)}</b></span></div>`}
                     <div class="row">
                         <span>Envío a</span>
                         <span class="row-val"><b>${esc(S.user.email)}</b><button class="link" onclick="F.back()">Cambiar</button></span>
@@ -592,6 +628,7 @@
                 <div class="result-icon ok"><i class="fas fa-check"></i></div>
                 <h1 class="h2">¡Ya casi, ${esc(firstName())}!</h1>
                 <p class="lead">Completa tu pago ${EN_LINEA ? '' : 'con Nequi '}en la página de Wompi. Apenas se apruebe, te enviamos ${C.entrega} en PDF a <b>${esc(S.user.email)}</b>.</p>
+                ${C.certificadoBloqueado ? certBloqueado() : ''}
                 <p class="note"><i class="fas fa-circle-info"></i><span>¿Se cerró la página de pago? Ábrela de nuevo con el botón de abajo. El valor a pagar es <b>${PRECIO_TXT}</b>.</span></p>
                 ${recomendados()}
             </section>
@@ -603,6 +640,7 @@
                 <div class="result-icon ok"><i class="fas fa-check"></i></div>
                 <h1 class="h2">¡Pedido confirmado, ${esc(firstName())}!</h1>
                 <p class="lead">Envía el mensaje que te dejamos listo en WhatsApp. Allí te damos las opciones de pago y, cuando nos mandes tu comprobante, te enviamos ${C.entrega} en PDF a <b>${esc(S.user.email)}</b>.</p>
+                ${C.certificadoBloqueado ? certBloqueado() : ''}
                 <div class="info-card">
                     <i class="fab fa-whatsapp"></i>
                     <span>¿No se abrió WhatsApp o no alcanzaste a enviar el mensaje? Toca el botón para abrirlo de nuevo.</span>

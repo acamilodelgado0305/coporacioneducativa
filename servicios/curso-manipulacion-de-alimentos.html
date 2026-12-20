@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-    <link rel="stylesheet" href="flujo/flujo.css?v=18" />
+    <link rel="stylesheet" href="flujo/flujo.css?v=19" />
 </head>
 <body>
     <div class="app">
@@ -65,6 +65,11 @@
             tituloDatos: 'Registra tus datos',
             botonIrAPagar: true,
             botonVerde: true,
+            // Vista previa bloqueada con su nombre, en la pantalla de pago y en la final
+            certificadoBloqueado: true,
+            certTipo: 'Certificado',
+            certListo: 'Tu certificado ya está listo',
+            certTexto: 'Recibió capacitación en buenas prácticas de manipulación de alimentos (BPM), de acuerdo con el Decreto 3075 de 1997 y la Resolución 2674 de 2013, con una intensidad de 10 horas.',
             // A la vista debajo del pago, sin desplegar nada
             claves: [
                 { t: 'Válido ante la Secretaría de Salud', d: 'Cumple la Resolución 2674 de 2013' },
@@ -102,6 +107,6 @@
         };
     </script>
     <script src="flujo/catalogo.js?v=1"></script>
-    <script src="flujo/flujo.js?v=23"></script>
+    <script src="flujo/flujo.js?v=24"></script>
 </body>
 </html>
